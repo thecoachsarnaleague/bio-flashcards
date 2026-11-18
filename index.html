@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photosynthesis Flashcards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a lab notebook. Left column of sections, chlorophyll green accent, one flashcard deck at the top. */
+:root{
+  --bg:#f5f8f2; --surface:#ffffff; --fg:#17241a; --muted:#56665a; --line:#d6e0d3;
+  --accent:#2f7a3a; --accent-soft:#e3f0e1; --gold:#a8741a; --gold-soft:#f6ecd8;
+  --display:"Fraunces",Georgia,serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101712; --surface:#18221a; --fg:#e4ede2; --muted:#9fb0a2; --line:#2c3a2f;
+  --accent:#7cc987; --accent-soft:#1f3323; --gold:#e0b45e; --gold-soft:#33291a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101712; --surface:#18221a; --fg:#e4ede2; --muted:#9fb0a2; --line:#2c3a2f;
+  --accent:#7cc987; --accent-soft:#1f3323; --gold:#e0b45e; --gold-soft:#33291a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.8rem,5vw,2.5rem)}
+h2{font-size:1.35rem;color:var(--accent)}
+.eyebrow{font:500 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header p{margin:.4rem 0 0;color:var(--muted);max-width:62ch}
+.equation{font:500 clamp(.9rem,2.6vw,1.15rem) var(--mono);background:var(--accent-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap}
+/* flashcards */
+.deck{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.deck-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.count{font:500 .85rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.card{min-height:200px;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px 20px;cursor:pointer;user-select:none}
+.card:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card .side{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.card .q{font-size:1.2rem;font-weight:700;max-width:46ch}
+.card.flipped{border-color:var(--accent);background:var(--accent-soft)}
+.card.flipped .q{font-weight:400;font-size:1.08rem}
+.topic{display:inline-block;font:500 .7rem var(--mono);background:var(--gold-soft);color:var(--gold);padding:2px 8px;border-radius:99px;margin-top:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 .95rem var(--body);border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:10px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button.again{border-color:var(--gold);color:var(--gold)}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+@media (prefers-reduced-motion:reduce){.progress span{transition:none}}
+/* guide */
+.guide{display:grid;gap:22px}
+section.topicbox{display:grid;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
+section.topicbox ul{margin:0;padding-left:1.2rem;display:grid;gap:4px}
+section.topicbox li{max-width:68ch}
+b.k{color:var(--accent)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+.tbl{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:700}
+.draw{background:var(--gold-soft);border-radius:10px;padding:14px 16px}
+.draw strong{color:var(--gold)}
+.mono{font-family:var(--mono);font-size:.92em}
+.note{font-size:.88rem;color:var(--muted)}
+</style></head><body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Biology (P) · Test Wed Nov 18</div>
+  <h1>Photosynthesis Test Study Guide</h1>
+  <p>Built from the teacher's checklist on Schoology. Do the flashcards first. Every card you miss goes back in the pile. Then read the sections below and practice drawing the diagram.</p>
+</header>
+
+<div class="equation">6 CO₂ + 6 H₂O + light energy → C₆H₁₂O₆ + 6 O₂</div>
+
+<section class="deck" aria-label="Flashcards">
+  <div class="deck-top">
+    <h2>Flashcards</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+  <div class="card" id="card" tabindex="0" role="button" aria-live="polite">
+    <div><div class="side" id="side">Question</div><div class="q" id="text"></div><div class="topic" id="topic"></div></div>
+  </div>
+  <div class="controls">
+    <button id="flip" class="primary">Flip</button>
+    <button id="got">Got it</button>
+    <button id="again" class="again">Missed it, show again</button>
+    <button id="shuffle">Shuffle and restart</button>
+  </div>
+  <p class="note">Tap the card or press the space bar to flip it. → means got it, ← means show it again.</p>
+</section>
+
+<div class="guide">
+<section class="topicbox">
+  <h2>1. ATP</h2>
+  <ul>
+    <li><b class="k">Structure:</b> adenine + ribose (a 5-carbon sugar) + <b>3 phosphate groups</b>.</li>
+    <li><b class="k">How it stores energy:</b> in the chemical bonds between the phosphates. Breaking off the last phosphate releases energy: ATP → ADP + P.</li>
+    <li><b class="k">Where it's made in photosynthesis:</b> on the <b>thylakoid membrane</b> during the light-dependent reactions. It is also made in the mitochondria during cellular respiration.</li>
+    <li><b class="k">Enzyme that makes it:</b> <b>ATP synthase</b>. Its job is to turn ADP + P into ATP.</li>
+  </ul>
+</section>
+
+<section class="topicbox">
+  <h2>2. The chloroplast</h2>
+  <ul>
+    <li><b class="k">Outer and inner membrane:</b> a double membrane surrounds the chloroplast.</li>
+    <li><b class="k">Thylakoid:</b> a flat sac. Its membrane holds the chlorophyll, photosystems I and II, the electron transport chain and ATP synthase, so <b>the proteins for photosynthesis are in the thylakoid membrane</b>.</li>
+    <li><b class="k">Granum (plural grana):</b> a stack of thylakoids.</li>
+    <li><b class="k">Thylakoid space (lumen):</b> the inside of a thylakoid, where H⁺ ions pile up.</li>
+    <li><b class="k">Stroma:</b> the fluid around the thylakoids, where the Calvin cycle happens.</li>
+    <li><b class="k">Why plants are green:</b> chlorophyll absorbs <b>red and blue</b> light and <b>reflects green</b>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Reaction</th><th>Where it happens</th></tr>
+    <tr><td>Light-dependent reactions</td><td>Thylakoid membrane</td></tr>
+    <tr><td>Light-independent reactions (Calvin cycle)</td><td>Stroma</td></tr>
+  </table></div>
+</section>
+
+<section class="topicbox">
+  <h2>3. The balanced equation: where every part comes from and goes</h2>
+  <div class="tbl"><table>
+    <tr><th>Molecule</th><th>Where it comes from</th><th>Where it goes</th></tr>
+    <tr><td>6 CO₂</td><td>Air, entering through the <b>stomata</b> (pores on the leaf)</td><td>Into the Calvin cycle, where its carbon ends up in <b>glucose</b></td></tr>
+    <tr><td>6 H₂O</td><td>The soil, up through the roots and xylem</td><td>Split at photosystem II. Its electrons and H⁺ are used, and its oxygen becomes O₂.</td></tr>
+    <tr><td>Light</td><td>The sun</td><td>Absorbed by chlorophyll to excite electrons</td></tr>
+    <tr><td>C₆H₁₂O₆ (glucose)</td><td>Made from G3P in the Calvin cycle</td><td>Used by the plant for energy, or stored as starch or built into cellulose</td></tr>
+    <tr><td>6 O₂</td><td>From <b>splitting water</b>, not from CO₂</td><td>Out of the leaf through the stomata</td></tr>
+  </table></div>
+</section>
+
+<section class="topicbox">
+  <h2>4. Light-dependent reactions</h2>
+  <ul>
+    <li><b class="k">Other names:</b> the light reactions, or the thylakoid reactions.</li>
+    <li><b class="k">The three parts:</b> <b>Photosystem II → electron transport chain → Photosystem I</b>. ATP synthase finishes the job.</li>
+    <li><b class="k">Where the electron comes from:</b> <b>water</b>, which is split at photosystem II (this is called photolysis).</li>
+    <li><b class="k">What excites the electron:</b> <b>light energy</b> absorbed by chlorophyll.</li>
+    <li><b class="k">Products:</b> <b>ATP, NADPH and O₂</b>. The ATP and NADPH go to the Calvin cycle; the O₂ leaves the leaf.</li>
+    <li><b class="k">Enzymes:</b> <b>ATP synthase</b> makes ATP, and <b>NADP⁺ reductase</b> makes NADPH. A water-splitting enzyme at PSII breaks H₂O apart.</li>
+  </ul>
+</section>
+
+<section class="topicbox">
+  <h2>5. Chemiosmosis and the concentration gradient</h2>
+  <ul>
+    <li><b class="k">Concentration gradient:</b> a difference in how crowded something is from one place to another. Here, H⁺ ions are <b>high inside the thylakoid space</b> and <b>low in the stroma</b>.</li>
+    <li><b class="k">How the gradient forms:</b> the electron transport chain pumps H⁺ into the thylakoid space, and splitting water adds more H⁺ there.</li>
+    <li><b class="k">Chemiosmosis:</b> H⁺ ions flow back out, down the gradient, <b>through ATP synthase</b>. That flow spins the enzyme, which makes ATP.</li>
+    <li><b class="k">Where to find it:</b> the gradient is across the <b>thylakoid membrane</b>, and ATP synthase sits in that membrane.</li>
+  </ul>
+</section>
+
+<section class="topicbox">
+  <h2>6. Light-independent reactions (Calvin cycle)</h2>
+  <ul>
+    <li><b class="k">Why "light-independent":</b> they don't use light directly. They run on the <b>ATP and NADPH</b> made by the light reactions.</li>
+    <li><b class="k">Other names:</b> <b>Calvin cycle</b>, dark reactions, carbon fixation.</li>
+    <li><b class="k">Stage 1, carbon fixation:</b> CO₂ joins <b>RuBP</b> (5 carbons). The enzyme is <b>rubisco</b>. The result splits into two <b>3-PGA</b> (3 carbons each).</li>
+    <li><b class="k">Stage 2, reduction:</b> ATP and NADPH turn 3-PGA into <b>G3P</b> (3 carbons).</li>
+    <li><b class="k">Stage 3, regeneration:</b> most of the G3P is rebuilt into RuBP, using ATP, so the cycle can keep going.</li>
+    <li><b class="k">Molecules to know:</b> RuBP, 3-PGA, G3P, CO₂, ATP/ADP, NADPH/NADP⁺.</li>
+    <li><b class="k">Enzyme to know:</b> <b>rubisco</b>, the most common protein on Earth.</li>
+    <li><b class="k">Sugars made from G3P:</b> glucose, fructose, sucrose, starch and cellulose.</li>
+    <li class="note">It takes 6 turns of the cycle (6 CO₂) to make 1 glucose.</li>
+  </ul>
+</section>
+
+<section class="topicbox">
+  <h2>7. Rate of photosynthesis and the graphs</h2>
+  <div class="tbl"><table>
+    <tr><th>Factor</th><th>What happens to the rate</th><th>Shape of the graph</th></tr>
+    <tr><td>Light intensity</td><td>Goes up with more light, then levels off</td><td>Rises, then flattens (a plateau)</td></tr>
+    <tr><td>CO₂ concentration</td><td>Goes up with more CO₂, then levels off</td><td>Rises, then flattens (a plateau)</td></tr>
+    <tr><td>Temperature</td><td>Goes up to an <b>optimum</b>, then drops fast because the enzymes (like rubisco) <b>denature</b></td><td>A hill: up, peak, sharp drop</td></tr>
+    <tr><td>Water</td><td>Too little water closes the stomata, so less CO₂ gets in</td><td>The rate goes down</td></tr>
+  </table></div>
+  <p class="note">The plateau means something else has become the limit (a limiting factor). Adding more light won't help if there isn't enough CO₂.</p>
+</section>
+
+<section class="topicbox">
+  <h2>8. The labs</h2>
+  <ul>
+    <li><b class="k">Leaf disk lab:</b> small spinach leaf disks go into baking soda water. The baking soda (sodium bicarbonate) is the <b>CO₂ source</b>. A syringe pulls the air out of the disks so they <b>sink</b>. Under light, photosynthesis makes <b>O₂</b>, which builds up inside the disks and makes them <b>float</b>. The faster the disks float, the higher the rate. More light means faster floating; no baking soda or no light means the disks stay down.</li>
+    <li><b class="k">Fantastic fluorescent chlorophyll:</b> chlorophyll is pulled out of crushed spinach with alcohol. Under UV or bright light, the green liquid <b>glows red</b>. Why: the light still excites the electrons, but outside the thylakoid there is no electron transport chain to catch them, so they fall back down and give off their energy as <b>red light</b>. That glow is called fluorescence.</li>
+  </ul>
+</section>
+
+<section class="topicbox">
+  <h2>9. Be able to draw it</h2>
+  <div class="draw">
+    <p><strong>Practice drawing this from memory twice tonight:</strong></p>
+    <ul>
+      <li>Draw a chloroplast: outer and inner membrane, grana stacks of thylakoids, stroma.</li>
+      <li>On one thylakoid membrane, draw from left to right: <span class="mono">H₂O → PSII → ETC → PSI → NADPH</span>. Then draw ATP synthase with H⁺ flowing out of the thylakoid space and ATP coming out.</li>
+      <li>Show O₂ leaving from where water is split.</li>
+      <li>In the stroma, draw a circle for the Calvin cycle: <span class="mono">CO₂ + RuBP → 3-PGA → G3P → back to RuBP</span>, with one G3P exiting toward glucose.</li>
+      <li>Draw arrows carrying <b>ATP + NADPH</b> from the thylakoid to the Calvin cycle, and <b>ADP + NADP⁺</b> back.</li>
+    </ul>
+  </div>
+</section>
+</div>
+</div>
+
+<script>
+const CARDS=[
+["What are the three parts of ATP?","Adenine, ribose (a 5-carbon sugar) and 3 phosphate groups","ATP"],
+["Where does ATP store its energy?","In the bonds between the phosphate groups. Breaking off the last one releases energy (ATP → ADP + P).","ATP"],
+["What enzyme makes ATP?","ATP synthase","ATP"],
+["Where is ATP made during photosynthesis?","On the thylakoid membrane, during the light-dependent reactions","ATP"],
+["What is a thylakoid?","A flat sac inside the chloroplast whose membrane holds chlorophyll and the photosynthesis proteins","Chloroplast"],
+["What is a granum?","A stack of thylakoids (plural: grana)","Chloroplast"],
+["What is the stroma?","The fluid around the thylakoids inside the chloroplast. The Calvin cycle happens here.","Chloroplast"],
+["Why are plants green?","Chlorophyll absorbs red and blue light and reflects green light","Chloroplast"],
+["Where are the proteins for photosynthesis found?","In the thylakoid membrane (photosystems, electron transport chain, ATP synthase)","Chloroplast"],
+["Where do the light-dependent reactions happen?","Thylakoid membrane","Chloroplast"],
+["Where does the Calvin cycle happen?","Stroma","Chloroplast"],
+["Write the balanced equation for photosynthesis.","6 CO₂ + 6 H₂O + light energy → C₆H₁₂O₆ + 6 O₂","Equation"],
+["Where does the CO₂ come from, and where does it go?","From the air, entering through the stomata. Its carbon goes into glucose in the Calvin cycle.","Equation"],
+["Where does the water come from?","From the soil, up through the roots and xylem","Equation"],
+["Where does the O₂ come from?","From splitting water at photosystem II, not from CO₂","Equation"],
+["Where does the O₂ go?","Out of the leaf through the stomata","Equation"],
+["What are the three parts of the light-dependent reactions?","Photosystem II → electron transport chain → Photosystem I","Light reactions"],
+["Where does the electron in the light reactions come from?","Water, which is split at photosystem II (photolysis)","Light reactions"],
+["What excites the electron?","Light energy absorbed by chlorophyll","Light reactions"],
+["What are the products of the light-dependent reactions?","ATP, NADPH and O₂","Light reactions"],
+["Name the enzymes in the light-dependent reactions.","ATP synthase (makes ATP) and NADP⁺ reductase (makes NADPH)","Light reactions"],
+["What is another name for the light-dependent reactions?","The light reactions, or the thylakoid reactions","Light reactions"],
+["What is chemiosmosis?","H⁺ ions flowing down their concentration gradient through ATP synthase, which makes ATP","Chemiosmosis"],
+["Where is H⁺ concentration high and where is it low?","High inside the thylakoid space, low in the stroma","Chemiosmosis"],
+["What builds the H⁺ gradient?","The electron transport chain pumps H⁺ into the thylakoid space, and splitting water adds more","Chemiosmosis"],
+["Why is the Calvin cycle called light-independent?","It doesn't use light directly. It runs on the ATP and NADPH from the light reactions.","Calvin cycle"],
+["Other names for the light-independent reactions?","Calvin cycle, dark reactions, carbon fixation","Calvin cycle"],
+["What are the three stages of the Calvin cycle?","1. Carbon fixation  2. Reduction  3. Regeneration of RuBP","Calvin cycle"],
+["What happens in carbon fixation?","CO₂ joins RuBP (with the enzyme rubisco), making two 3-PGA molecules","Calvin cycle"],
+["What enzyme fixes CO₂ in the Calvin cycle?","Rubisco","Calvin cycle"],
+["What is RuBP?","The 5-carbon molecule that CO₂ attaches to at the start of the Calvin cycle","Calvin cycle"],
+["What is G3P?","The 3-carbon sugar the Calvin cycle makes, used to build glucose","Calvin cycle"],
+["What sugars can be made from G3P?","Glucose, fructose, sucrose, starch and cellulose","Calvin cycle"],
+["What does the Calvin cycle use from the light reactions?","ATP and NADPH","Calvin cycle"],
+["What happens to the rate as light increases?","It goes up, then levels off (a plateau)","Rate"],
+["What happens to the rate as temperature increases?","It rises to an optimum, then drops fast because the enzymes denature","Rate"],
+["What happens to the rate as CO₂ increases?","It goes up, then levels off","Rate"],
+["What does the plateau on a rate graph mean?","Another factor has become the limit (a limiting factor)","Rate"],
+["Leaf disk lab: what is the baking soda for?","It is the CO₂ source for photosynthesis","Labs"],
+["Leaf disk lab: why do the disks float?","Photosynthesis makes O₂, which fills the disks and makes them float","Labs"],
+["Leaf disk lab: what does faster floating mean?","A higher rate of photosynthesis","Labs"],
+["Fluorescent chlorophyll lab: why does the chlorophyll glow red?","Excited electrons have no electron transport chain to go to outside the thylakoid, so they fall back and release energy as red light (fluorescence)","Labs"]
+];
+let order=[],i=0,flipped=false,done=0;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function start(){order=shuffle(CARDS.map((_,k)=>k));i=0;done=0;show()}
+function show(){
+  if(i>=order.length){$('side').textContent='Finished';$('text').textContent='All '+CARDS.length+' cards done. Shuffle and go again, or move on to drawing the diagram.';$('topic').textContent='';$('card').classList.remove('flipped');$('count').textContent=CARDS.length+' / '+CARDS.length;$('bar').style.width='100%';return}
+  const c=CARDS[order[i]];flipped=false;
+  $('card').classList.remove('flipped');$('side').textContent='Question';$('text').textContent=c[0];$('topic').textContent=c[2];
+  $('count').textContent=done+' learned · '+(order.length-i)+' left';
+  $('bar').style.width=(done/CARDS.length*100)+'%';
+}
+function flip(){if(i>=order.length)return;const c=CARDS[order[i]];flipped=!flipped;$('card').classList.toggle('flipped',flipped);$('side').textContent=flipped?'Answer':'Question';$('text').textContent=flipped?c[1]:c[0]}
+function got(){if(i>=order.length)return;done++;i++;show()}
+function again(){if(i>=order.length)return;order.push(order[i]);i++;show()}
+$('card').onclick=flip;$('flip').onclick=flip;$('got').onclick=got;$('again').onclick=again;$('shuffle').onclick=start;
+document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')got();else if(e.key==='ArrowLeft')again()});
+start();
+</script>
+
+</body></html>
