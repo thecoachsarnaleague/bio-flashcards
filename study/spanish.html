@@ -1,0 +1,265 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish I Finals Trainer</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#16202a;--muted:#5d6873;--line:#dbe0e6;--accent:#aa0000;--accent2:#b3995d;--soft:#f3ece0;--ok:#237a37;--bad:#b3261e;--field:#2e7d3a}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;--fg:#e9edf1;--muted:#9aa5b0;--line:#2b333c;--accent:#e25a50;--accent2:#d1b877;--soft:#262018;--ok:#77c98a;--bad:#f08a80;--field:#215a2a}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:24px;margin:6px 0 2px}h2{font-size:20px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:13px 14px;min-height:48px}
+button:active{transform:scale(.98)}
+.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.ghost{background:transparent}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;padding:14px;min-height:92px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-size:17px}.tile span{font-size:13px;color:var(--muted)}
+.tile.wide{grid-column:1/-1}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.top button{min-height:40px;padding:8px 12px;flex:none}
+.pill{font-size:13px;color:var(--muted)}
+.q{font-size:20px;font-weight:600;margin:6px 0 14px}
+.opts{display:grid;gap:10px}.opts button{text-align:left}
+.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 18%,var(--card))!important}
+.wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 18%,var(--card))!important}
+.fb{margin-top:12px;font-size:15px;min-height:22px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.flash .t{font-size:24px;font-weight:700}.flash .d{font-size:18px;margin-top:12px}.flash .h{font-size:13px;color:var(--muted);margin-top:14px}
+.field{position:relative;height:54px;border-radius:10px;background:repeating-linear-gradient(90deg,var(--field) 0 9.9%,rgba(255,255,255,.55) 9.9% 10%);overflow:hidden;margin:8px 0;border:2px solid var(--field)}
+.field .ez{position:absolute;right:0;top:0;bottom:0;width:8%;background:var(--accent);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl}
+.field .ball{position:absolute;top:50%;width:22px;height:14px;margin:-7px 0 0 -11px;background:#7a4a21;border-radius:50%;border:2px solid #fff;transition:left .35s}
+.score{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{min-height:74px;font-size:15px;padding:8px}
+.grid .sel{border-color:var(--accent2);box-shadow:0 0 0 2px var(--accent2) inset}.grid .gone{visibility:hidden}
+input[type=text]{font:inherit;width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.acc{display:flex;gap:6px;margin:8px 0}.acc button{flex:1;min-height:40px;padding:6px}
+.clock{font-size:54px;font-weight:700;text-align:center;letter-spacing:2px;margin:6px 0}
+.ord button{display:flex;gap:10px;align-items:center;text-align:left;width:100%;margin:6px 0}.ord .n{width:28px;height:28px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.ord .picked .n{background:var(--accent2);color:#000}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:7px;text-align:left}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);width:100%}
+a{color:var(--accent)}
+.big{font-size:40px;font-weight:800;text-align:center;margin:8px 0}
+.miss{font-size:15px;border-top:1px solid var(--line);padding:8px 0}
+</style></head><body><main>
+<div class="top"><div><h1>Spanish I Finals Trainer</h1><p class="sub">Units 1A through 3B, from the teacher's study guide</p></div><a href="./" style="font-size:14px">All classes</a></div>
+<div id="app"></div>
+</main>
+<script>
+const D={"key": "spanish", "title": "Spanish I", "sub": "Units 1A through 3B, from the teacher's study guide", "groups": ["Unit 1 Greetings", "Unit 1 Numbers and Time", "Unit 2 People and Classroom", "Unit 2 Classes and Tech", "Unit 3 City and Travel", "Unit 3 Food and Verbs", "Question Words", "Grammar Rules"], "cards": [["Unit 1 Greetings", "Hola", "Hello"], ["Unit 1 Greetings", "Buenos días", "Good morning"], ["Unit 1 Greetings", "Buenas tardes", "Good afternoon"], ["Unit 1 Greetings", "Buenas noches", "Good evening / good night"], ["Unit 1 Greetings", "Adiós", "Goodbye"], ["Unit 1 Greetings", "Hasta luego", "See you later"], ["Unit 1 Greetings", "Hasta mañana", "See you tomorrow"], ["Unit 1 Greetings", "¿Cómo te llamas?", "What is your name? (to a friend)"], ["Unit 1 Greetings", "Me llamo...", "My name is..."], ["Unit 1 Greetings", "¿De dónde eres?", "Where are you from?"], ["Unit 1 Greetings", "Soy de...", "I am from..."], ["Unit 1 Greetings", "¿Cómo estás?", "How are you? (to a friend)"], ["Unit 1 Greetings", "¿Cómo está usted?", "How are you? (formal)"], ["Unit 1 Greetings", "¿Qué tal?", "How's it going?"], ["Unit 1 Greetings", "Bien / Mal / Regular", "Well / Badly / So-so"], ["Unit 1 Greetings", "Gracias", "Thank you"], ["Unit 1 Greetings", "De nada", "You're welcome"], ["Unit 1 Greetings", "Por favor", "Please"], ["Unit 1 Greetings", "Perdón", "Excuse me / pardon"], ["Unit 1 Greetings", "Lo siento", "I'm sorry"], ["Unit 1 Greetings", "¿Cuántos años tienes?", "How old are you?"], ["Unit 1 Greetings", "Tengo quince años", "I am fifteen years old"], ["Unit 1 Greetings", "el señor / la señora / la señorita", "Mr. / Mrs. / Miss"], ["Unit 1 Numbers and Time", "¿Qué hora es?", "What time is it?"], ["Unit 1 Numbers and Time", "Es la una", "It is one o'clock"], ["Unit 1 Numbers and Time", "Son las dos", "It is two o'clock"], ["Unit 1 Numbers and Time", "y cuarto", "quarter past (:15)"], ["Unit 1 Numbers and Time", "y media", "half past (:30)"], ["Unit 1 Numbers and Time", "menos cuarto", "quarter to (:45)"], ["Unit 1 Numbers and Time", "de la mañana", "in the morning (AM)"], ["Unit 1 Numbers and Time", "de la tarde", "in the afternoon (PM)"], ["Unit 1 Numbers and Time", "de la noche", "at night (PM)"], ["Unit 1 Numbers and Time", "el mediodía", "noon"], ["Unit 1 Numbers and Time", "la medianoche", "midnight"], ["Unit 1 Numbers and Time", "once, doce, trece", "eleven, twelve, thirteen"], ["Unit 1 Numbers and Time", "catorce, quince", "fourteen, fifteen"], ["Unit 1 Numbers and Time", "veinte", "twenty"], ["Unit 1 Numbers and Time", "treinta", "thirty"], ["Unit 1 Numbers and Time", "cuarenta", "forty"], ["Unit 1 Numbers and Time", "cincuenta", "fifty"], ["Unit 1 Numbers and Time", "cien", "one hundred"], ["Unit 2 People and Classroom", "el chico / la chica", "the boy / the girl"], ["Unit 2 People and Classroom", "el amigo / la amiga", "the friend"], ["Unit 2 People and Classroom", "el estudiante / la estudiante", "the student"], ["Unit 2 People and Classroom", "el profesor / la profesora", "the teacher"], ["Unit 2 People and Classroom", "el libro", "the book"], ["Unit 2 People and Classroom", "el cuaderno", "the notebook"], ["Unit 2 People and Classroom", "el lápiz", "the pencil"], ["Unit 2 People and Classroom", "el bolígrafo", "the pen"], ["Unit 2 People and Classroom", "la mochila", "the backpack"], ["Unit 2 People and Classroom", "el papel", "the paper"], ["Unit 2 People and Classroom", "la pizarra", "the board"], ["Unit 2 People and Classroom", "el pupitre", "the student desk"], ["Unit 2 People and Classroom", "la silla", "the chair"], ["Unit 2 People and Classroom", "la puerta", "the door"], ["Unit 2 People and Classroom", "la ventana", "the window"], ["Unit 2 People and Classroom", "el reloj", "the clock / watch"], ["Unit 2 People and Classroom", "el mapa", "the map (masculine even though it ends in -a)"], ["Unit 2 People and Classroom", "la regla", "the ruler"], ["Unit 2 People and Classroom", "el borrador", "the eraser"], ["Unit 2 People and Classroom", "¿Quién es?", "Who is it?"], ["Unit 2 People and Classroom", "¿Qué es?", "What is it?"], ["Unit 2 People and Classroom", "¿Cómo se dice...?", "How do you say...?"], ["Unit 2 People and Classroom", "¿Qué quiere decir...?", "What does ... mean?"], ["Unit 2 Classes and Tech", "el horario", "the schedule"], ["Unit 2 Classes and Tech", "la clase", "the class"], ["Unit 2 Classes and Tech", "el colegio", "the school"], ["Unit 2 Classes and Tech", "el inglés", "English"], ["Unit 2 Classes and Tech", "el español", "Spanish"], ["Unit 2 Classes and Tech", "las matemáticas", "math"], ["Unit 2 Classes and Tech", "la historia", "history"], ["Unit 2 Classes and Tech", "la biología", "biology"], ["Unit 2 Classes and Tech", "el arte", "art"], ["Unit 2 Classes and Tech", "la música", "music"], ["Unit 2 Classes and Tech", "la educación física", "P.E."], ["Unit 2 Classes and Tech", "el almuerzo", "lunch"], ["Unit 2 Classes and Tech", "la computadora", "the computer"], ["Unit 2 Classes and Tech", "la pantalla", "the screen"], ["Unit 2 Classes and Tech", "el teclado", "the keyboard"], ["Unit 2 Classes and Tech", "el ratón", "the mouse"], ["Unit 2 Classes and Tech", "la impresora", "the printer"], ["Unit 2 Classes and Tech", "el correo electrónico", "e-mail"], ["Unit 2 Classes and Tech", "hablar", "to speak / to talk"], ["Unit 2 Classes and Tech", "estudiar", "to study"], ["Unit 2 Classes and Tech", "necesitar", "to need"], ["Unit 2 Classes and Tech", "terminar", "to finish / to end"], ["Unit 2 Classes and Tech", "llegar", "to arrive"], ["Unit 2 Classes and Tech", "la primera hora", "first period"], ["Unit 2 Classes and Tech", "lunes, martes, miércoles", "Monday, Tuesday, Wednesday"], ["Unit 2 Classes and Tech", "jueves, viernes", "Thursday, Friday"], ["Unit 2 Classes and Tech", "sábado, domingo", "Saturday, Sunday"], ["Unit 3 City and Travel", "la ciudad", "the city"], ["Unit 3 City and Travel", "el centro", "downtown"], ["Unit 3 City and Travel", "la calle", "the street"], ["Unit 3 City and Travel", "el banco", "the bank"], ["Unit 3 City and Travel", "la biblioteca", "the library"], ["Unit 3 City and Travel", "el cine", "the movie theater"], ["Unit 3 City and Travel", "el parque", "the park"], ["Unit 3 City and Travel", "la tienda", "the store"], ["Unit 3 City and Travel", "el restaurante", "the restaurant"], ["Unit 3 City and Travel", "la escuela", "the school"], ["Unit 3 City and Travel", "el museo", "the museum"], ["Unit 3 City and Travel", "la oficina", "the office"], ["Unit 3 City and Travel", "la plaza", "the plaza / square"], ["Unit 3 City and Travel", "el edificio", "the building"], ["Unit 3 City and Travel", "a pie", "on foot"], ["Unit 3 City and Travel", "en carro", "by car"], ["Unit 3 City and Travel", "en autobús", "by bus"], ["Unit 3 City and Travel", "en metro", "by subway"], ["Unit 3 City and Travel", "en bicicleta", "by bicycle"], ["Unit 3 City and Travel", "en avión", "by plane"], ["Unit 3 City and Travel", "en tren", "by train"], ["Unit 3 City and Travel", "cerca (de)", "near"], ["Unit 3 City and Travel", "lejos (de)", "far (from)"], ["Unit 3 City and Travel", "Te presento a...", "I'd like you to meet... (to a friend)"], ["Unit 3 City and Travel", "Mucho gusto", "Nice to meet you"], ["Unit 3 City and Travel", "Encantado / Encantada", "Delighted (to meet you)"], ["Unit 3 City and Travel", "Igualmente", "Likewise / same here"], ["Unit 3 Food and Verbs", "el mesero / la mesera", "the waiter / waitress"], ["Unit 3 Food and Verbs", "el menú", "the menu"], ["Unit 3 Food and Verbs", "la comida", "the food / meal"], ["Unit 3 Food and Verbs", "el pollo", "chicken"], ["Unit 3 Food and Verbs", "el pescado", "fish"], ["Unit 3 Food and Verbs", "la ensalada", "salad"], ["Unit 3 Food and Verbs", "los frijoles", "beans"], ["Unit 3 Food and Verbs", "el agua", "water"], ["Unit 3 Food and Verbs", "el jugo de naranja", "orange juice"], ["Unit 3 Food and Verbs", "el refresco", "soda / soft drink"], ["Unit 3 Food and Verbs", "comer", "to eat"], ["Unit 3 Food and Verbs", "tomar", "to drink / to take"], ["Unit 3 Food and Verbs", "leer", "to read"], ["Unit 3 Food and Verbs", "comprender", "to understand"], ["Unit 3 Food and Verbs", "ir", "to go"], ["Unit 3 Food and Verbs", "caminar", "to walk"], ["Unit 3 Food and Verbs", "hoy", "today"], ["Unit 3 Food and Verbs", "mañana", "tomorrow"], ["Unit 3 Food and Verbs", "el fin de semana", "the weekend"], ["Unit 3 Food and Verbs", "siempre", "always"], ["Unit 3 Food and Verbs", "¡Vamos!", "Let's go!"], ["Question Words", "¿Qué?", "What?"], ["Question Words", "¿Quién? / ¿Quiénes?", "Who? (one person / more than one)"], ["Question Words", "¿Dónde?", "Where?"], ["Question Words", "¿Adónde?", "To where? (used with ir)"], ["Question Words", "¿Cuándo?", "When?"], ["Question Words", "¿Cómo?", "How?"], ["Question Words", "¿Cuál?", "Which? / Which one?"], ["Question Words", "¿Cuánto? / ¿Cuántos?", "How much? / How many?"], ["Question Words", "¿Por qué?", "Why?"], ["Question Words", "porque", "because (one word, no accent)"], ["Grammar Rules", "ser (yo, tú, él, nosotros, ellos)", "soy, eres, es, somos, son"], ["Grammar Rules", "estar (yo, tú, él, nosotros, ellos)", "estoy, estás, está, estamos, están"], ["Grammar Rules", "ir (yo, tú, él, nosotros, ellos)", "voy, vas, va, vamos, van"], ["Grammar Rules", "-AR verb endings", "o, as, a, amos, an"], ["Grammar Rules", "-ER verb endings", "o, es, e, emos, en"], ["Grammar Rules", "When to use SER", "Who you are, where you are from, what something is like, time and dates"], ["Grammar Rules", "When to use ESTAR", "Location and how you feel right now"], ["Grammar Rules", "a + el", "al (Voy al parque)"], ["Grammar Rules", "de + el", "del (el libro del profesor)"], ["Grammar Rules", "ir + a + infinitive", "\"going to\" do something: Voy a estudiar"], ["Grammar Rules", "el, la, los, las", "\"the\": masc. singular, fem. singular, masc. plural, fem. plural"], ["Grammar Rules", "un, una, unos, unas", "\"a / an\" and \"some\""], ["Grammar Rules", "tú", "\"you\" for a friend, family, someone your age"], ["Grammar Rules", "usted (Ud.)", "\"you\" for an adult, a teacher, anyone you show respect"], ["Grammar Rules", "ustedes (Uds.)", "\"you all\""], ["Grammar Rules", "Plural after a vowel", "add -s (libro, libros)"], ["Grammar Rules", "Plural after a consonant", "add -es (papel, papeles)"], ["Grammar Rules", "Plural of a word ending in -z", "z changes to c, add -es (lápiz, lápices)"], ["Grammar Rules", "Cognate", "A word that looks alike and means the same in both languages (la clase, el animal, popular)"], ["Grammar Rules", "Question and exclamation marks", "Upside-down mark at the start, regular at the end: ¿...? ¡...!"], ["Grammar Rules", "Up to the half hour", "ADD minutes with y: Son las tres y diez"], ["Grammar Rules", "After the half hour", "SUBTRACT from the next hour with menos: Son las cuatro menos diez"], ["Grammar Rules", "Countries that take an article", "los Estados Unidos, el Perú, la Argentina, el Ecuador, la República Dominicana"]], "mcq": [["Which is correct for 1:00?", "Es la una.", ["Son las una.", "Es el uno.", "Son la una."]], ["Which is correct for 2:30?", "Son las dos y media.", ["Es la dos y media.", "Son las dos menos media.", "Son las tres y media."]], ["3:45 in Spanish is...", "Son las cuatro menos cuarto.", ["Son las tres menos cuarto.", "Son las cuatro y cuarto.", "Es la tres y cuarenta."]], ["8:00 PM is...", "Son las ocho de la noche.", ["Son las ocho de la mañana.", "Es la ocho de la tarde.", "Son las ocho de el noche."]], ["You are talking to your teacher. Which \"you\" do you use?", "usted", ["tú", "yo", "nosotros"]], ["You are talking to your little brother. Which \"you\"?", "tú", ["usted", "ustedes", "ellos"]], ["Which pronoun replaces \"Ana y yo\"?", "nosotros", ["ellos", "ustedes", "ella"]], ["Which pronoun replaces \"Carlos y Luis\"?", "ellos", ["nosotros", "él", "ellas"]], ["Yo ___ de California.", "soy", ["estoy", "es", "eres"]], ["Nosotros ___ estudiantes.", "somos", ["son", "estamos", "soy"]], ["¿De dónde ___ tú?", "eres", ["es", "estás", "soy"]], ["El libro ___ en la mesa.", "está", ["es", "son", "están"]], ["¿Cómo ___ ustedes? (how are you feeling)", "están", ["son", "está", "estamos"]], ["Yo ___ bien, gracias.", "estoy", ["soy", "está", "es"]], ["Ella ___ español.", "habla", ["hablo", "hablas", "hablan"]], ["Nosotros ___ mucho.", "estudiamos", ["estudian", "estudio", "estudia"]], ["Ellos ___ en la cafetería.", "comen", ["come", "comemos", "como"]], ["Tú ___ un libro.", "lees", ["lee", "leo", "leen"]], ["Yo ___ a la biblioteca.", "voy", ["va", "vas", "vamos"]], ["¿Adónde ___ ustedes?", "van", ["va", "vamos", "vas"]], ["Voy ___ cine.", "al", ["a el", "del", "a la"]], ["Voy ___ tienda.", "a la", ["al", "del", "a el"]], ["Es el cuaderno ___ profesor.", "del", ["de el", "al", "de la"]], ["\"I am going to eat\" is...", "Voy a comer.", ["Voy comer.", "Voy a como.", "Yo como a ir."]], ["\"We are going to study\" is...", "Vamos a estudiar.", ["Vamos estudiamos.", "Vamos a estudiamos.", "Van a estudiar."]], ["Which article goes with \"mochila\"?", "la", ["el", "los", "las"]], ["Which article goes with \"libros\"?", "los", ["las", "el", "la"]], ["\"some chairs\" is...", "unas sillas", ["unos sillas", "una sillas", "las silla"]], ["\"a pencil\" is...", "un lápiz", ["una lápiz", "unos lápiz", "el lápices"]], ["The plural of \"el papel\" is...", "los papeles", ["los papels", "las papeles", "el papeles"]], ["The plural of \"el lápiz\" is...", "los lápices", ["los lápizes", "los lápizs", "las lápices"]], ["Which is punctuated correctly?", "¿Cómo te llamas?", ["Cómo te llamas?", "?Cómo te llamas¿", "¿Cómo te llamas¿"]], ["Which word is a cognate?", "la música", ["la silla", "el lápiz", "la tienda"]], ["Someone says \"Mucho gusto.\" You answer...", "Igualmente.", ["De nada.", "Adiós.", "Por favor."]], ["How do you introduce your friend Ana to another friend?", "Te presento a Ana.", ["Me llamo Ana.", "Soy de Ana.", "Ana es de aquí."]], ["\"En la tercera hora tengo historia\" means history is in...", "third period", ["first period", "second period", "three o'clock"]], ["Which question word asks \"to where\"?", "¿Adónde?", ["¿Dónde?", "¿Cuándo?", "¿Cuál?"]], ["Which question word asks \"why\"?", "¿Por qué?", ["¿Qué?", "¿Quién?", "¿Cómo?"]], ["Which country name takes an article?", "los Estados Unidos", ["México", "España", "Colombia"]], ["To answer \"¿Cómo vas a la escuela?\" you could say...", "Voy en autobús.", ["Voy a las ocho.", "Voy mañana.", "Voy con Ana a pie de la."]]], "tf": [["\"Son la una\" is the correct way to say 1:00.", false, "Es la una. One o'clock is singular."], ["After the half hour, you subtract minutes from the next hour with \"menos.\"", true, ""], ["\"de la tarde\" means in the morning.", false, "It means in the afternoon. Morning is de la mañana."], ["You use \"usted\" with your best friend.", false, "Use tú with friends. Usted is for adults and respect."], ["SER is used to say where you are from.", true, ""], ["ESTAR is used for location.", true, ""], ["\"Yo es\" is correct.", false, "Yo soy."], ["The nosotros ending for -AR verbs is -amos.", true, ""], ["The ellos ending for -ER verbs is -an.", false, "-ER verbs use -en (comen). -AR verbs use -an."], ["a + el becomes \"al.\"", true, ""], ["de + la becomes \"dela.\"", false, "Only a + el and de + el contract."], ["\"Voy a estudiar\" talks about the future.", true, ""], ["After \"ir a\" the verb is conjugated.", false, "It stays in the infinitive: Voy a comer."], ["\"El\" and \"los\" are masculine.", true, ""], ["\"Unas\" means \"the.\"", false, "Unas means some (feminine)."], ["Most nouns ending in -a are feminine.", true, ""], ["\"El mapa\" is masculine even though it ends in -a.", true, ""], ["To make \"papel\" plural, add -s.", false, "Add -es after a consonant: papeles."], ["Spanish questions start with an upside-down question mark.", true, ""], ["Question words like qué and dónde are written with an accent.", true, ""], ["A cognate is a word that looks alike in both languages but means something different.", false, "A cognate looks alike AND means the same."], ["\"Igualmente\" is a good reply to \"Mucho gusto.\"", true, ""], ["\"¿Adónde vas?\" asks where you are from.", false, "It asks where you are going. Where from is ¿De dónde eres?"], ["\"La primera hora\" means first period.", true, ""], ["\"Nosotros\" means \"they.\"", false, "Nosotros means we. Ellos / ellas means they."], ["\"Estoy bien\" uses estar because it is how you feel.", true, ""]], "fill": [["Yo ___ (ser) estudiante.", ["soy"], "soy"], ["Tú ___ (ser) mi amigo.", ["eres"], "eres"], ["Ella ___ (ser) de México.", ["es"], "es"], ["Nosotros ___ (ser) de California.", ["somos"], "somos"], ["Ellos ___ (ser) profesores.", ["son"], "son"], ["Yo ___ (estar) en la clase.", ["estoy"], "estoy"], ["¿Cómo ___ (estar) tú?", ["estas"], "estás"], ["El lápiz ___ (estar) en la mochila.", ["esta"], "está"], ["Nosotros ___ (estar) bien.", ["estamos"], "estamos"], ["Los libros ___ (estar) en el pupitre.", ["estan"], "están"], ["Yo ___ (ir) al parque.", ["voy"], "voy"], ["¿Adónde ___ (ir) tú?", ["vas"], "vas"], ["Ana ___ (ir) a la biblioteca.", ["va"], "va"], ["Nosotros ___ (ir) al cine.", ["vamos"], "vamos"], ["Ustedes ___ (ir) a la escuela.", ["van"], "van"], ["Yo ___ (hablar) español.", ["hablo"], "hablo"], ["Tú ___ (estudiar) mucho.", ["estudias"], "estudias"], ["El profesor ___ (hablar) inglés.", ["habla"], "habla"], ["Nosotros ___ (necesitar) un mapa.", ["necesitamos"], "necesitamos"], ["Ellas ___ (caminar) a la tienda.", ["caminan"], "caminan"], ["Yo ___ (comer) pollo.", ["como"], "como"], ["Tú ___ (leer) el menú.", ["lees"], "lees"], ["Él ___ (comprender) la pregunta.", ["comprende"], "comprende"], ["Nosotros ___ (comer) en el restaurante.", ["comemos"], "comemos"], ["Ellos ___ (leer) un libro.", ["leen"], "leen"], ["Voy ___ (a + el) banco.", ["al"], "al"], ["Es la mochila ___ (de + el) chico.", ["del"], "del"], ["Voy ___ estudiar mañana. (going to)", ["a"], "a"], ["___ las tres y media. (It is 3:30)", ["son"], "Son"], ["___ la una y diez. (It is 1:10)", ["es"], "Es"], ["Son las ocho ___ cuarto. (7:45)", ["menos"], "menos"], ["Son las dos ___ cuarto. (2:15)", ["y"], "y"], ["Son las cinco y ___. (5:30)", ["media"], "media"], ["___ libro (the, singular)", ["el"], "el"], ["___ sillas (the, plural)", ["las"], "las"], ["___ mochila (a)", ["una"], "una"], ["___ cuadernos (some)", ["unos"], "unos"], ["el papel, los ___ (plural)", ["papeles"], "papeles"], ["la ventana, las ___ (plural)", ["ventanas"], "ventanas"], ["Mucho ___. (Nice to meet you)", ["gusto"], "gusto"], ["Te ___ a mi amigo. (I'd like you to meet)", ["presento"], "presento"], ["¿___ te llamas? (What is your name)", ["como"], "Cómo"], ["¿De ___ eres? (Where are you from)", ["donde"], "dónde"], ["¿___ hora es? (What time is it)", ["que"], "Qué"], ["¿___ años tienes? (How old are you)", ["cuantos"], "Cuántos"]]};
+const $=s=>document.querySelector(s),app=$('#app');
+const KEY='trainer_'+D.key;
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.box=S.box||{};S.best=S.best||{};S.miss=S.miss||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cards=D.cards.map((c,i)=>({i,g:c[0],t:c[1],d:c[2]}));
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ').trim();
+const mastered=()=>cards.filter(c=>(S.box[c.i]||0)>=2).length;
+function miss(label,ans){S.miss[label]=ans;save()}
+function unmiss(label){if(S.miss[label]){delete S.miss[label];save()}}
+function head(title,extra){return `<div class="top"><button class="ghost" onclick="home()">&larr; Menu</button><span class="pill">${extra||''}</span></div><h2>${title}</h2>`}
+
+function home(){
+  const m=mastered(),n=cards.length,nm=Object.keys(S.miss).length;
+  const sp=D.key==='spanish';
+  app.innerHTML=`<div class="card"><b>Cards mastered: ${m} of ${n}</b><div class="bar"><i style="width:${Math.round(100*m/n)}%"></i></div>
+  <div class="score"><span>Best drive: ${S.best.td||0} TD</span><span>Best match: ${S.best.match?S.best.match+'s':'none yet'}</span><span>Best final: ${S.best.final!=null?S.best.final+'%':'none yet'}</span></div></div>
+  <div class="card"><b>Game plan (about 45 minutes)</b><ul><li>Flashcards, one unit at a time, until the bar moves.</li><li>Blitz Drive until you score 3 touchdowns.</li><li>${sp?'Verb Drill and Clock Drill, 20 each.':'Put It In Order, 5 rounds.'}</li><li>Practice Final. Aim for 85% or better.</li><li>Finish with your Trouble List.</li></ul></div>
+  <div class="tiles">
+  <button class="tile" onclick="flashPick()"><b>Flashcards</b><span>Tap to flip. Cards you miss come back.</span></button>
+  <button class="tile" onclick="drive()"><b>Blitz Drive</b><span>Right answer = 10 yards. Three misses and you punt.</span></button>
+  <button class="tile" onclick="match()"><b>Match Up</b><span>Pair them fast. Beat your time.</span></button>
+  <button class="tile" onclick="tfGame()"><b>True or False</b><span>Quick calls, with the why.</span></button>
+  ${sp?`<button class="tile" onclick="verbDrill()"><b>Verb Drill</b><span>Type the right form of ser, estar, ir, -AR, -ER.</span></button>
+  <button class="tile" onclick="clockDrill()"><b>Clock Drill</b><span>Read the clock in Spanish.</span></button>
+  <button class="tile" onclick="fillGame()"><b>Fill in the Blank</b><span>Same style as the final.</span></button>`:
+  `<button class="tile" onclick="orderGame()"><b>Put It In Order</b><span>Tap events from earliest to latest.</span></button>`}
+  <button class="tile" onclick="trouble()"><b>Trouble List (${nm})</b><span>Everything you have missed.</span></button>
+  <button class="tile wide pri" onclick="finalTest()"><b>Practice Final</b><span style="color:#fff">25 mixed questions, scored, with a review of misses.</span></button>
+  </div>
+  <p class="sub" style="margin-top:16px">Progress saves on this phone or computer. <a href="#" onclick="if(confirm('Erase all progress for this class?')){localStorage.removeItem(KEY);location.reload()}return false">Reset</a></p>`;
+  scrollTo(0,0);
+}
+
+/* ---------- Flashcards (Leitner boxes) ---------- */
+function flashPick(){
+  const rows=D.groups.map(g=>{const cs=cards.filter(c=>c.g===g),m=cs.filter(c=>(S.box[c.i]||0)>=2).length;
+    return `<button style="width:100%;margin:5px 0;text-align:left" onclick="flash('${esc(g)}')"><b>${esc(g)}</b><br><span class="pill">${m} of ${cs.length} mastered</span></button>`}).join('');
+  app.innerHTML=head('Flashcards')+`<button class="pri" style="width:100%" onclick="flash('')">All units, weakest first</button>${rows}`;scrollTo(0,0);
+}
+function flash(g){
+  let pool=cards.filter(c=>!g||c.g===g);
+  let q=shuf(pool).sort((a,b)=>(S.box[a.i]||0)-(S.box[b.i]||0)).slice(0,g?pool.length:20),done=0,total=q.length,rev=false;
+  function show(){
+    if(!q.length){app.innerHTML=head('Flashcards')+`<div class="card"><div class="big">Set done</div><p style="text-align:center">${mastered()} of ${cards.length} cards mastered overall.</p><div class="row"><button class="pri" onclick="flash('${esc(g)}')">Run it again</button><button onclick="flashPick()">Pick a unit</button></div></div>`;return}
+    const c=q[0];let flipped=false;
+    const front=rev?c.d:c.t,back=rev?c.t:c.d;
+    app.innerHTML=head('Flashcards',`${done} of ${total} done`)+`<div class="card flash" id="fc"><div class="pill">${esc(c.g)}</div><div class="t">${esc(front)}</div><div class="d" id="bk" style="display:none">${esc(back)}</div><div class="h" id="hint">Say the answer out loud, then tap to flip</div></div>
+    <div class="row" id="rate" style="visibility:hidden"><button onclick="window._r(0)">Not yet</button><button class="pri" onclick="window._r(1)">Got it</button></div>
+    <p class="sub" style="margin-top:14px"><a href="#" id="rv">${rev?'Show the term first':'Show the meaning first (harder)'}</a></p>`;
+    $('#fc').onclick=()=>{flipped=true;$('#bk').style.display='';$('#hint').style.display='none';$('#rate').style.visibility='visible'};
+    $('#rv').onclick=e=>{e.preventDefault();rev=!rev;show()};
+    window._r=ok=>{q.shift();if(ok){S.box[c.i]=Math.min(3,(S.box[c.i]||0)+1);done++;unmiss(c.t)}else{S.box[c.i]=0;miss(c.t,c.d);q.splice(Math.min(3,q.length),0,c)}save();show()};
+  }
+  show();
+}
+
+/* ---------- Question builders ---------- */
+function cardQ(){
+  const c=pick(cards.filter(c=>c.g!=='Grammar Rules'||Math.random()<.5));
+  const same=cards.filter(x=>x.g===c.g&&x.i!==c.i);
+  const rev=Math.random()<.5;
+  const wrong=shuf(same).slice(0,3);
+  return rev?{q:c.t,a:c.d,o:shuf([c.d,...wrong.map(x=>x.d)]),label:c.t,ans:c.d}:{q:c.d,a:c.t,o:shuf([c.t,...wrong.map(x=>x.t)]),label:c.t,ans:c.d};
+}
+function mcQ(){const m=pick(D.mcq);return {q:m[0],a:m[1],o:shuf([m[1],...m[2]]),label:m[0],ans:m[1]}}
+function tfQ(){const t=pick(D.tf);return {q:t[0],a:t[1]?'True':'False',o:['True','False'],why:t[2],label:t[0],ans:(t[1]?'True':'False')+(t[2]?'. '+t[2]:'')}}
+function anyQ(){const r=Math.random();return r<.45?mcQ():r<.8?cardQ():tfQ()}
+function ask(Q,host,cb){
+  host.innerHTML=`<div class="q">${esc(Q.q)}</div><div class="opts">${Q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  host.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const ok=Q.o[b.dataset.i]===Q.a;
+    host.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(Q.o[x.dataset.i]===Q.a)x.classList.add('right')});
+    if(!ok){b.classList.add('wrong');miss(Q.label,Q.ans)}else unmiss(Q.label);
+    const fb=host.querySelector('#fb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML=(ok?'Correct. ':'Not quite. ')+esc(Q.why||'')+` <button class="pri" id="nx" style="float:right;min-height:40px;padding:8px 16px">Next</button>`;
+    host.querySelector('#nx').onclick=()=>cb(ok);
+  });
+}
+
+/* ---------- Blitz Drive ---------- */
+function drive(){
+  let yd=20,td=0,missLeft=3,streak=0;
+  app.innerHTML=head('Blitz Drive')+`<div class="score"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div><div class="field"><div class="ez">TD</div><div class="ball" id="ball"></div></div><div class="card" id="qh"></div>`;
+  function hud(){$('#s1').textContent='Touchdowns: '+td;$('#s2').textContent='Ball on the '+(yd<=50?yd:100-yd)+(yd>50?' (their side)':'');$('#s3').textContent='Misses left: '+missLeft;$('#ball').style.left=Math.min(yd,96)*.92+'%'}
+  function next(){hud();ask(anyQ(),$('#qh'),ok=>{
+    if(ok){streak++;yd+=streak>=3?15:10;if(yd>=100){td++;yd=20;missLeft=3;if(td>(S.best.td||0)){S.best.td=td;save()}}}
+    else{streak=0;missLeft--;if(missLeft<=0){hud();$('#qh').innerHTML=`<div class="big">Drive over</div><p style="text-align:center">${td} touchdown${td==1?'':'s'}. Best: ${S.best.td||0}.</p><div class="row"><button class="pri" onclick="drive()">New drive</button><button onclick="trouble()">See what I missed</button></div>`;return}}
+    next()})}
+  next();
+}
+
+/* ---------- Match ---------- */
+function match(){
+  const g=pick(D.groups),cs=shuf(cards.filter(c=>c.g===g&&c.t.length<40&&c.d.length<110)).slice(0,6);
+  const tiles=shuf(cs.flatMap(c=>[{k:c.i,x:c.t},{k:c.i,x:c.d}]));
+  let sel=null,left=cs.length,t0=Date.now(),errs=0;
+  app.innerHTML=head('Match Up',esc(g))+`<div class="score"><span id="tm">0s</span><span id="er">Misses: 0</span></div><div class="grid">${tiles.map((t,i)=>`<button data-i="${i}">${esc(t.x)}</button>`).join('')}</div>`;
+  const iv=setInterval(()=>{const e=$('#tm');if(!e){clearInterval(iv);return}e.textContent=Math.round((Date.now()-t0)/1000)+'s'},500);
+  app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('gone'))return;
+    if(sel===b){b.classList.remove('sel');sel=null;return}
+    if(!sel){sel=b;b.classList.add('sel');return}
+    const a=tiles[sel.dataset.i],c=tiles[b.dataset.i];
+    if(a.k===c.k){sel.classList.add('gone');b.classList.add('gone');sel=null;left--;
+      if(!left){clearInterval(iv);const s=Math.round((Date.now()-t0)/1000)+errs*3;if(!S.best.match||s<S.best.match){S.best.match=s;save()}
+        app.innerHTML=head('Match Up')+`<div class="card"><div class="big">${s}s</div><p style="text-align:center">${errs} miss${errs==1?'':'es'} (3 seconds added for each). Best: ${S.best.match}s.</p><div class="row"><button class="pri" onclick="match()">Another round</button><button onclick="home()">Menu</button></div></div>`}}
+    else{errs++;$('#er').textContent='Misses: '+errs;b.classList.add('wrong');const s=sel;s.classList.add('wrong');sel=null;setTimeout(()=>{b.classList.remove('wrong');s.classList.remove('wrong','sel')},500)}
+  });
+}
+
+/* ---------- True / False ---------- */
+function tfGame(){
+  const qs=shuf(D.tf).slice(0,15);let i=0,sc=0;
+  app.innerHTML=head('True or False')+`<div class="card" id="qh"></div>`;
+  (function next(){
+    if(i>=qs.length){$('#qh').innerHTML=`<div class="big">${sc} / ${qs.length}</div><div class="row"><button class="pri" onclick="tfGame()">Again</button><button onclick="home()">Menu</button></div>`;return}
+    const t=qs[i];ask({q:t[0],a:t[1]?'True':'False',o:['True','False'],why:t[2],label:t[0],ans:(t[1]?'True':'False')+(t[2]?'. '+t[2]:'')},$('#qh'),ok=>{sc+=ok;i++;next()});
+  })();
+}
+
+/* ---------- Put it in order (history) ---------- */
+function orderGame(){
+  const set=pick(D.order),sh=shuf(set);let picked=[];
+  app.innerHTML=head('Put It In Order')+`<div class="card ord"><p>Tap the events from <b>earliest</b> to <b>latest</b>.</p><div id="ol"></div><div class="fb" id="fb"></div><div class="row"><button id="clr">Clear</button><button class="pri" id="chk" disabled>Check</button></div></div>`;
+  function draw(){$('#ol').innerHTML=sh.map((e,i)=>{const p=picked.indexOf(e);return `<button data-i="${i}" class="${p>=0?'picked':''}"><span class="n">${p>=0?p+1:''}</span>${esc(e)}</button>`}).join('');
+    $('#chk').disabled=picked.length<set.length;
+    $('#ol').querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=sh[b.dataset.i];const p=picked.indexOf(e);if(p>=0)picked.splice(p,1);else picked.push(e);draw()})}
+  $('#clr').onclick=()=>{picked=[];draw()};
+  $('#chk').onclick=()=>{const ok=picked.every((e,i)=>e===set[i]);const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
+    const lab='Order: '+set[0]+' ...';if(ok)unmiss(lab);else miss(lab,set.join('  >  '));
+    fb.innerHTML=(ok?'Correct order.':'Right order: <b>'+set.map(esc).join('</b> &rarr; <b>')+'</b>');
+    $('#chk').textContent='Next round';$('#chk').onclick=orderGame};
+  draw();
+}
+
+/* ---------- Typed answers (Spanish) ---------- */
+function typed(host,prompt,accepted,display,label,cb){
+  host.innerHTML=`<div class="q">${esc(prompt)}</div><input type="text" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer">
+  <div class="acc">${['á','é','í','ó','ú','ñ'].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div><button class="pri" id="go" style="width:100%">Check</button><div class="fb" id="fb"></div>`;
+  const inp=host.querySelector('#in');inp.focus();
+  host.querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{inp.value+=b.dataset.c;inp.focus()});
+  const check=()=>{const v=inp.value;if(!v.trim())return;const ok=accepted.includes(norm(v));const exact=v.trim().toLowerCase()===display.toLowerCase();
+    const fb=host.querySelector('#fb');fb.className='fb '+(ok?'ok':'no');inp.disabled=true;
+    fb.innerHTML=ok?(exact?'Correct.':'Correct. Watch the accent: <b>'+esc(display)+'</b>'):'Answer: <b>'+esc(display)+'</b>';
+    if(ok)unmiss(label);else miss(label,display);
+    const go=host.querySelector('#go');go.textContent='Next';go.onclick=()=>cb(ok);go.focus()};
+  host.querySelector('#go').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+}
+const PRON=['yo','tú','él / ella / usted','nosotros','ellos / ustedes'];
+const IRR={ser:['soy','eres','es','somos','son'],estar:['estoy','estás','está','estamos','están'],ir:['voy','vas','va','vamos','van']};
+const MEAN={ser:'to be',estar:'to be',ir:'to go',hablar:'to talk',estudiar:'to study',necesitar:'to need',caminar:'to walk',terminar:'to finish',llegar:'to arrive',tomar:'to drink',comer:'to eat',leer:'to read',comprender:'to understand'};
+function conj(v,p){if(IRR[v])return IRR[v][p];const st=v.slice(0,-2);return st+(v.endsWith('ar')?['o','as','a','amos','an']:['o','es','e','emos','en'])[p]}
+function verbDrill(){
+  let n=0,sc=0,streak=0;const verbs=Object.keys(MEAN);
+  app.innerHTML=head('Verb Drill')+`<div class="score"><span id="s1"></span><span id="s2"></span></div><div class="card" id="qh"></div>
+  <div class="card"><b>Cheat sheet</b><table><tr><th></th><th>ser</th><th>estar</th><th>ir</th><th>-AR</th><th>-ER</th></tr>
+  ${PRON.map((p,i)=>`<tr><td>${p.split(' ')[0]}</td><td>${IRR.ser[i]}</td><td>${IRR.estar[i]}</td><td>${IRR.ir[i]}</td><td>-${['o','as','a','amos','an'][i]}</td><td>-${['o','es','e','emos','en'][i]}</td></tr>`).join('')}</table><p class="sub">Try to stop looking at this after ten in a row.</p></div>`;
+  (function next(){$('#s1').textContent='Score: '+sc+' of '+n;$('#s2').textContent='Streak: '+streak;
+    const v=Math.random()<.5?pick(['ser','estar','ir']):pick(verbs),p=Math.floor(Math.random()*5),a=conj(v,p);
+    typed($('#qh'),`${PRON[p]}  +  ${v} (${MEAN[v]})`,[norm(a)],a,PRON[p].split(' ')[0]+' + '+v,ok=>{n++;sc+=ok;streak=ok?streak+1:0;next()})})();
+}
+const NUM=['','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'];
+const MINW={5:'cinco',10:'diez',15:'cuarto',20:'veinte',25:'veinticinco',30:'media'};
+function timeEs(h,m){let hh=h,t;if(m===0)t='';else if(m<=30)t=' y '+MINW[m];else{hh=h%12+1;t=' menos '+MINW[60-m]}return (hh===1?'Es la ':'Son las ')+NUM[hh]+t+'.'}
+function clockDrill(){
+  let n=0,sc=0;
+  app.innerHTML=head('Clock Drill')+`<div class="score"><span id="s1"></span></div><div class="card"><div class="clock" id="ck"></div><div id="qh"></div></div>
+  <div class="card"><b>The rule</b><ul><li>1:00 is <b>Es la una</b>. Every other hour is <b>Son las...</b></li><li>:01 to :30, <b>add</b> with <b>y</b>. :15 is <b>y cuarto</b>, :30 is <b>y media</b>.</li><li>:31 to :59, go to the <b>next hour</b> and <b>subtract</b> with <b>menos</b>.</li></ul></div>`;
+  (function next(){$('#s1').textContent='Score: '+sc+' of '+n;
+    const h=1+Math.floor(Math.random()*12),m=pick([0,5,10,15,20,25,30,35,40,45,50,55]),a=timeEs(h,m);
+    $('#ck').textContent=h+':'+String(m).padStart(2,'0');
+    const w=new Set();const alt=[timeEs(h%12+1,m),timeEs(h,(m+30)%60),timeEs(h===1?12:h-1,m),timeEs(h,m===0?15:60-m===m?15:60-m),a.replace(/^Es la/,'Son las').replace(/^Son las una/,'Son las una'),timeEs(h,m===0?30:0)];
+    shuf(alt).forEach(x=>{if(x!==a&&w.size<3)w.add(x)});
+    ask({q:'What time is it?',a,o:shuf([a,...w]),label:'Time '+h+':'+String(m).padStart(2,'0'),ans:a},$('#qh'),ok=>{n++;sc+=ok;next()})})();
+}
+function fillGame(){
+  const qs=shuf(D.fill).slice(0,15);let i=0,sc=0;
+  app.innerHTML=head('Fill in the Blank')+`<div class="score"><span id="s1"></span></div><div class="card" id="qh"></div>`;
+  (function next(){$('#s1').textContent='Question '+Math.min(i+1,qs.length)+' of '+qs.length+'   Score: '+sc;
+    if(i>=qs.length){$('#qh').innerHTML=`<div class="big">${sc} / ${qs.length}</div><div class="row"><button class="pri" onclick="fillGame()">Again</button><button onclick="home()">Menu</button></div>`;return}
+    const f=qs[i];typed($('#qh'),f[0],f[1],f[2],f[0],ok=>{sc+=ok;i++;next()})})();
+}
+
+/* ---------- Practice final ---------- */
+function finalTest(){
+  const sp=D.key==='spanish';
+  let qs=[...shuf(D.tf).slice(0,sp?6:9).map(t=>({k:'mc',Q:{q:'True or False: '+t[0],a:t[1]?'True':'False',o:['True','False'],why:t[2],label:t[0],ans:(t[1]?'True':'False')+(t[2]?'. '+t[2]:'')}})),
+    ...shuf(D.mcq).slice(0,sp?8:10).map(m=>({k:'mc',Q:{q:m[0],a:m[1],o:shuf([m[1],...m[2]]),label:m[0],ans:m[1]}})),
+    ...Array.from({length:sp?4:6},()=>({k:'mc',Q:cardQ()})),
+    ...(sp?shuf(D.fill).slice(0,7).map(f=>({k:'ty',f})):[])];
+  qs=qs.slice(0,25);let i=0,sc=0;const missed=[];
+  app.innerHTML=head('Practice Final')+`<div class="score"><span id="s1"></span></div><div class="bar"><i id="pb" style="background:var(--accent2)"></i></div><div class="card" id="qh"></div>`;
+  (function next(){
+    $('#pb').style.width=Math.round(100*i/qs.length)+'%';
+    if(i>=qs.length){const pct=Math.round(100*sc/qs.length);if(S.best.final==null||pct>S.best.final){S.best.final=pct;save()}
+      $('#s1').textContent='';$('#qh').innerHTML=`<div class="big">${pct}%</div><p style="text-align:center">${sc} of ${qs.length} correct. ${pct>=90?'That is an A. Run it once more to make sure it was not luck.':pct>=80?'Solid. Clean up the misses below and run it again.':'Go through the misses below, do the flashcards for those units, then retake it.'}</p>
+      ${missed.map(m=>`<div class="miss"><b>${esc(m[0])}</b><br>${esc(m[1])}</div>`).join('')}<div class="row" style="margin-top:12px"><button class="pri" onclick="finalTest()">Retake</button><button onclick="home()">Menu</button></div>`;return}
+    $('#s1').textContent='Question '+(i+1)+' of '+qs.length;
+    const q=qs[i];const cb=ok=>{sc+=ok;if(!ok)missed.push(q.k==='mc'?[q.Q.q,q.Q.ans]:[q.f[0],q.f[2]]);i++;next()};
+    if(q.k==='mc')ask(q.Q,$('#qh'),cb);else typed($('#qh'),q.f[0],q.f[1],q.f[2],q.f[0],cb)})();
+}
+
+/* ---------- Trouble list ---------- */
+function trouble(){
+  const ks=Object.keys(S.miss);
+  app.innerHTML=head('Trouble List')+(ks.length?`<p class="sub">These leave the list when you get them right. Read each one out loud.</p><div class="card">${ks.map(k=>`<div class="miss"><b>${esc(k)}</b><br>${esc(S.miss[k])}</div>`).join('')}</div><button onclick="if(confirm('Clear the list?')){S.miss={};save();trouble()}">Clear the list</button>`:`<div class="card">Nothing here yet. Miss a question in any game and it lands here.</div>`);
+  scrollTo(0,0);
+}
+home();
+</script></body></html>
