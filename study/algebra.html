@@ -1,0 +1,549 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra I Finals Trainer</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#16202a;--muted:#5d6873;--line:#dbe0e6;--accent:#aa0000;--accent2:#b3995d;--soft:#f3ece0;--ok:#237a37;--bad:#b3261e;--field:#2e7d3a}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;--fg:#e9edf1;--muted:#9aa5b0;--line:#2b333c;--accent:#e25a50;--accent2:#d1b877;--soft:#262018;--ok:#77c98a;--bad:#f08a80;--field:#215a2a}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:24px;margin:6px 0 2px}h2{font-size:20px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:13px 14px;min-height:48px}
+button:active{transform:scale(.98)}
+.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.ghost{background:transparent}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;padding:14px;min-height:92px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-size:17px}.tile span{font-size:13px;color:var(--muted)}
+.tile.wide{grid-column:1/-1}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.top button{min-height:40px;padding:8px 12px;flex:none}
+.pill{font-size:13px;color:var(--muted)}
+.q{font-size:20px;font-weight:600;margin:6px 0 14px}
+.opts{display:grid;gap:10px}.opts button{text-align:left}
+.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 18%,var(--card))!important}
+.wrong{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 18%,var(--card))!important}
+.fb{margin-top:12px;font-size:15px;min-height:22px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.flash .t{font-size:24px;font-weight:700}.flash .d{font-size:18px;margin-top:12px}.flash .h{font-size:13px;color:var(--muted);margin-top:14px}
+.field{position:relative;height:54px;border-radius:10px;background:repeating-linear-gradient(90deg,var(--field) 0 9.9%,rgba(255,255,255,.55) 9.9% 10%);overflow:hidden;margin:8px 0;border:2px solid var(--field)}
+.field .ez{position:absolute;right:0;top:0;bottom:0;width:8%;background:var(--accent);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl}
+.field .ball{position:absolute;top:50%;width:22px;height:14px;margin:-7px 0 0 -11px;background:#7a4a21;border-radius:50%;border:2px solid #fff;transition:left .35s}
+.score{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{min-height:74px;font-size:15px;padding:8px}
+.grid .sel{border-color:var(--accent2);box-shadow:0 0 0 2px var(--accent2) inset}.grid .gone{visibility:hidden}
+input[type=text]{font:inherit;width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.acc{display:flex;gap:6px;margin:8px 0}.acc button{flex:1;min-height:40px;padding:6px}
+.clock{font-size:54px;font-weight:700;text-align:center;letter-spacing:2px;margin:6px 0}
+.ord button{display:flex;gap:10px;align-items:center;text-align:left;width:100%;margin:6px 0}.ord .n{width:28px;height:28px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.ord .picked .n{background:var(--accent2);color:#000}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:7px;text-align:left}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);width:100%}
+a{color:var(--accent)}
+.big{font-size:40px;font-weight:800;text-align:center;margin:8px 0}
+.miss{font-size:15px;border-top:1px solid var(--line);padding:8px 0}
+.steps{font-size:15px;margin-top:6px;line-height:1.5}.pick{border-color:var(--accent2)!important;box-shadow:0 0 0 2px var(--accent2) inset}
+</style></head><body><main>
+<div class="top"><div><h1>Algebra I Finals Trainer</h1><p class="sub">Semester I final. 20 multiple choice, 3 free response.</p></div><a href="./" style="font-size:14px">All classes</a></div>
+<div id="app"></div>
+</main>
+<script>
+const D={"key": "algebra", "title": "Algebra I", "sub": "Semester I final. 20 multiple choice, 3 free response.", "groups": ["Slope and Lines", "Equations", "Inequalities", "Ratios, Percents, Units", "Functions and Inverses"], "cards": [["Slope and Lines", "Slope formula", "m = (y2 - y1) / (x2 - x1). Rise over run."], ["Slope and Lines", "Slope-intercept form", "y = mx + b. m is the slope, b is the y-intercept."], ["Slope and Lines", "Point-slope form", "y - y1 = m(x - x1)"], ["Slope and Lines", "Standard form", "Ax + By = C"], ["Slope and Lines", "How to find the x-intercept", "Set y = 0 and solve for x."], ["Slope and Lines", "How to find the y-intercept", "Set x = 0 and solve for y."], ["Slope and Lines", "Parallel lines", "Same slope."], ["Slope and Lines", "Perpendicular lines", "Slopes are negative reciprocals. Flip it and change the sign."], ["Slope and Lines", "Slope of a horizontal line", "Zero."], ["Slope and Lines", "Slope of a vertical line", "Undefined."], ["Slope and Lines", "Slope of Ax + By = C", "Solve for y first. The slope is -A/B."], ["Slope and Lines", "How many points to graph a line", "Two. Plot them and connect."], ["Slope and Lines", "Perpendicular to slope 3/2", "-2/3"], ["Slope and Lines", "Direct variation", "y = kx. The line goes through the origin."], ["Slope and Lines", "Constant of variation k", "k = y / x"], ["Equations", "Order of operations", "Parentheses, exponents, multiply and divide, add and subtract."], ["Equations", "First move when you see parentheses", "Distribute."], ["Equations", "After distributing", "Combine like terms on each side."], ["Equations", "Variable on both sides", "Move the variable terms to one side."], ["Equations", "Fraction coefficient like (3/2)x = 6", "Multiply both sides by the reciprocal."], ["Equations", "Ends in a true statement like 4 = 4", "Infinitely many solutions."], ["Equations", "Ends in a false statement like 8 = 4", "No solution."], ["Equations", "Ends in x = a number", "Exactly one solution."], ["Equations", "Absolute value", "Distance from zero. Never negative."], ["Equations", "Solving |x| = 5", "Two cases: x = 5 or x = -5."], ["Equations", "|x| = -3", "No solution. Absolute value cannot be negative."], ["Equations", "Literal equation", "Solve for one letter. Treat the other letters like numbers."], ["Equations", "Evaluate", "Plug the given numbers in for the letters, then simplify."], ["Inequalities", "Multiply or divide an inequality by a negative", "Flip the inequality sign."], ["Inequalities", "Open circle", "Use for < and >. The endpoint is not included."], ["Inequalities", "Closed circle", "Use for <= and >=. The endpoint is included."], ["Inequalities", "x > 3 on a number line", "Open circle at 3, shade to the right."], ["Inequalities", "x <= -2 on a number line", "Closed circle at -2, shade to the left."], ["Inequalities", "Compound inequality with OR", "Two rays pointing away from each other."], ["Inequalities", "Compound inequality with AND", "The overlap. Usually one segment between two points."], ["Inequalities", "|x| < 4", "AND case: -4 < x < 4. The inside."], ["Inequalities", "|x| > 4", "OR case: x < -4 or x > 4. The outside."], ["Ratios, Percents, Units", "Proportion", "Two equal ratios: a/b = c/d."], ["Ratios, Percents, Units", "How to solve a proportion", "Cross multiply, then solve."], ["Ratios, Percents, Units", "Percent to decimal", "Move the decimal two places left. 8.25% = 0.0825"], ["Ratios, Percents, Units", "Total cost with sales tax", "Price + (price x tax rate)."], ["Ratios, Percents, Units", "Percent change", "(new - old) / old, times 100."], ["Ratios, Percents, Units", "Feet in a mile", "5,280"], ["Ratios, Percents, Units", "Unit conversion trick", "Multiply by fractions equal to 1 so the units you do not want cancel."], ["Ratios, Percents, Units", "Minutes in an hour", "60"], ["Functions and Inverses", "Function", "A rule where each input has exactly one output."], ["Functions and Inverses", "f(x)", "The output of the function when the input is x. Same as y."], ["Functions and Inverses", "Linear function", "Its graph is a straight line."], ["Functions and Inverses", "Inverse step 1", "Replace f(x) with y."], ["Functions and Inverses", "Inverse step 2", "Switch x and y."], ["Functions and Inverses", "Inverse step 3", "Solve for y."], ["Functions and Inverses", "Inverse step 4", "Replace y with f inverse of x."], ["Functions and Inverses", "What an inverse does", "Undoes the function. Inputs and outputs trade places."]], "mcq": [["Two lines are parallel. Their slopes are", "Equal", ["Negative reciprocals", "Opposites", "Both zero"]], ["Two lines are perpendicular. Their slopes are", "Negative reciprocals", ["Equal", "Both positive", "Reciprocals with the same sign"]], ["To find the x-intercept, you set", "y = 0", ["x = 0", "x = y", "m = 0"]], ["In y = mx + b, the b is the", "y-intercept", ["Slope", "x-intercept", "Constant of variation"]], ["You divide both sides of an inequality by -2. What must you do?", "Flip the inequality sign", ["Nothing special", "Change both numbers to positive", "Add 2 to both sides"]], ["The graph of x >= 4 uses", "A closed circle, shaded right", ["An open circle, shaded right", "A closed circle, shaded left", "An open circle, shaded left"]], ["An equation simplifies to 7 = 7. It has", "Infinitely many solutions", ["No solution", "One solution, x = 7", "Two solutions"]], ["An equation simplifies to 3 = -3. It has", "No solution", ["Infinitely many solutions", "One solution, x = 0", "One solution, x = 3"]], ["8.25% written as a decimal is", "0.0825", ["0.825", "8.25", "0.00825"]], ["A line that is perpendicular to a line with slope 2 has slope", "-1/2", ["2", "-2", "1/2"]], ["The first step in finding an inverse function is", "Replace f(x) with y", ["Solve for x", "Flip the fraction", "Set y = 0"]], ["Direct variation always has the form", "y = kx", ["y = k/x", "y = x + k", "y = kx + b"]], ["|x - 2| < 5 becomes", "-5 < x - 2 < 5", ["x - 2 < -5 or x - 2 > 5", "x - 2 < 5 only", "x + 2 < 5"]], ["|x + 1| > 3 becomes", "x + 1 < -3 or x + 1 > 3", ["-3 < x + 1 < 3", "x + 1 > 3 only", "x - 1 > 3"]], ["How many solutions does |x| = -4 have?", "None", ["One", "Two", "Infinitely many"]], ["The slope of a horizontal line is", "0", ["Undefined", "1", "-1"]], ["Which form is y - 3 = 2(x + 1)?", "Point-slope form", ["Slope-intercept form", "Standard form", "Direct variation"]], ["On the final, free-response questions want you to", "Show your work and box each final answer", ["Write only the answer", "Circle a letter", "Skip the graph"]]], "tf": [["Parallel lines have the same slope.", true, ""], ["Perpendicular lines have the same slope.", false, "Their slopes are negative reciprocals."], ["To find the y-intercept, set x = 0.", true, ""], ["The slope between (1, 2) and (3, 8) is 3.", true, "(8 - 2) / (3 - 1) = 6 / 2 = 3."], ["When you add a negative number to both sides of an inequality, you flip the sign.", false, "Only flip when you MULTIPLY or DIVIDE by a negative."], ["When you divide both sides of an inequality by a negative, you flip the sign.", true, ""], ["x < 5 is graphed with a closed circle.", false, "Strictly less than uses an open circle."], ["An absolute value can equal a negative number.", false, "Absolute value is a distance, so it is never negative."], ["|x| = 6 has two solutions.", true, "x = 6 or x = -6."], ["If solving ends with 0 = 0, there is no solution.", false, "A true statement means infinitely many solutions."], ["If solving ends with 5 = 2, there is no solution.", true, "A false statement means no solution."], ["In 4[25 - (7 - 3)^2] you multiply by 4 first.", false, "Parentheses first, then the exponent, then the subtraction, then multiply."], ["A proportion is solved by cross multiplying.", true, ""], ["The perpendicular slope to 3/4 is -4/3.", true, "Flip it and change the sign."], ["The slope of 3x - 2y = 6 is 3.", false, "Solve for y: y = (3/2)x - 3. The slope is 3/2."], ["Direct variation lines pass through the origin.", true, "y = kx has no + b."], ["To find an inverse, you switch x and y, then solve for y.", true, ""], ["35% as a decimal is 3.5.", false, "It is 0.35."], ["|x| > 2 means x is between -2 and 2.", false, "Greater than is the OUTSIDE: x < -2 or x > 2."], ["|x| < 2 means x is between -2 and 2.", true, ""], ["There are 5,280 feet in a mile.", true, ""], ["It does not matter which point you call (x1, y1) when finding slope.", true, "Just stay consistent top and bottom."], ["Percent change is the change divided by the NEW amount.", false, "Divide by the ORIGINAL amount."], ["Sales tax is added to the price to get the total cost.", true, ""]], "order": [["Replace f(x) with y", "Switch x and y", "Solve for y", "Write y as f inverse of x"], ["Parentheses", "Exponents", "Multiply and divide", "Add and subtract"], ["Distribute", "Combine like terms on each side", "Move the variable terms to one side", "Move the numbers to the other side", "Divide by the coefficient"], ["Write the standard form equation", "Move the x term to the other side", "Divide every term by the y coefficient", "Read the slope in front of x"], ["Find the slope of the given line", "Flip it and change the sign", "Plug the new slope and the point into y = mx + b", "Solve for b", "Write the final equation"], ["Set up the two ratios", "Cross multiply", "Divide to get x alone", "Check that the answer makes sense"], ["Isolate the absolute value", "Split into two cases", "Solve each case", "Graph on a number line"]], "explain": [["How do you find the x-intercept and y-intercept of 4x + 3y = 24?", "x-intercept: set y = 0. 4x = 24, so x = 6. Point (6, 0). y-intercept: set x = 0. 3y = 24, so y = 8. Point (0, 8)."], ["How do you write the equation of a line parallel to a given line through a given point?", "Find the slope of the given line (solve for y if needed). A parallel line uses the SAME slope. Plug that slope and the point into y = mx + b, solve for b, and write the equation."], ["How do you write the equation of a line perpendicular to a given line through a given point?", "Find the slope of the given line. Take the negative reciprocal (flip it, change the sign). Plug that slope and the point into y = mx + b, solve for b, and write the equation."], ["How do you tell if an equation has one solution, no solution, or infinitely many?", "Simplify both sides. If you get x = a number, one solution. If the variables cancel and you get a false statement like -1 = 1, no solution. If you get a true statement like -12 = -12, infinitely many."], ["When do you flip the inequality sign?", "Only when you multiply or divide BOTH sides by a negative number. Adding or subtracting a negative does not flip it."], ["How do you graph an inequality on a number line?", "Put a circle at the number. Open circle for < or >, closed circle for <= or >=. Shade right for greater than, left for less than."], ["How do you find the inverse of a function?", "Four steps. 1: write y in place of f(x). 2: switch x and y. 3: solve for y. 4: write f inverse of x in place of y."], ["How do you convert 35 miles per hour to feet per minute?", "Multiply by conversion fractions so the units cancel: 35 mi/hr x (5,280 ft / 1 mi) x (1 hr / 60 min) = 3,080 feet per minute."], ["How do you solve a direct variation problem?", "Write y = kx. Plug in the pair you are given to find k. Then use y = kx with the new x to find y."], ["How do you find the total cost with sales tax?", "Change the percent to a decimal (move the decimal two places left). Multiply the price by it to get the tax. Add the tax to the price."], ["How do you solve an absolute value inequality?", "Less than is AND: write it as a sandwich, -c < inside < c, and solve. Greater than is OR: inside < -c or inside > c, and solve both."], ["How do you solve an equation with fractions, like (3x - 2)/7 = (x + 4)/4?", "It is a proportion, so cross multiply: 4(3x - 2) = 7(x + 4). Distribute: 12x - 8 = 7x + 28. Solve: 5x = 36, x = 36/5."]], "zmc": [["A recipe uses 5 cups of flour for every 2 cups of sugar. How much flour is needed for 6 cups of sugar?", "15 cups", ["12 cups", "10 cups", "2.4 cups"], "Proportion: 5/2 = x/6.\nCross multiply: 2x = 30.\nx = 15."], ["A tablet costs $640 before tax. The sales tax rate is 8.25%. What is the total cost?", "$692.80", ["$648.25", "$52.80", "$1,168.00"], "8.25% = 0.0825.\nTax = 640 x 0.0825 = 52.80.\nTotal = 640 + 52.80 = 692.80."], ["What are the x-intercept and y-intercept of 4x + 3y = 24?", "x-intercept (6, 0), y-intercept (0, 8)", ["x-intercept (8, 0), y-intercept (0, 6)", "x-intercept (0, 6), y-intercept (8, 0)", "x-intercept (4, 0), y-intercept (0, 3)"], "x-intercept: let y = 0. 4x = 24, x = 6.\ny-intercept: let x = 0. 3y = 24, y = 8."], ["Suppose y varies directly with x, and y = -18 when x = 12. What is y when x = -8?", "12", ["-12", "27", "-27"], "y = kx. -18 = 12k, so k = -3/2.\ny = (-3/2)(-8) = 12."], ["Convert 35 miles per hour to feet per minute.", "3,080 feet per minute", ["184,800 feet per minute", "2,100 feet per minute", "51.3 feet per minute"], "35 mi/hr x (5,280 ft / 1 mi) x (1 hr / 60 min).\n35 x 5,280 / 60 = 3,080."], ["Evaluate: 4[25 - (7 - 3)^2]", "36", ["1,764", "84", "76"], "Parentheses: 7 - 3 = 4.\nExponent: 4^2 = 16.\n25 - 16 = 9.\n4 x 9 = 36."], ["Which equation has infinitely many solutions?", "6(x - 2) = 6x - 12", ["5x - 1 = 5x + 1", "3x + 8 = 5x - 2", "2(x + 4) = 2x + 4"], "6(x - 2) = 6x - 12 becomes 6x - 12 = 6x - 12, then -12 = -12. True statement, so infinitely many.\n5x - 1 = 5x + 1 gives -1 = 1 (no solution).\n3x + 8 = 5x - 2 gives x = 5 (one solution).\n2(x + 4) = 2x + 4 gives 8 = 4 (no solution)."], ["Find the slope of the line through (2, -3) and (-4, 9).", "-2", ["2", "-1/2", "-6"], "m = (9 - (-3)) / (-4 - 2) = 12 / -6 = -2."], ["Which equation is the point-slope form of the line with slope -3/4 through (-2, 6)?", "y - 6 = -(3/4)(x + 2)", ["y + 6 = -(3/4)(x - 2)", "y - 6 = -(3/4)(x - 2)", "y - 6 = (3/4)(x + 2)"], "Point-slope: y - y1 = m(x - x1).\ny - 6 = -(3/4)(x - (-2)).\nMinus a negative is plus: y - 6 = -(3/4)(x + 2)."]], "zfr": [{"title": "Free Response 1: Lines", "intro": "Line L has the equation 3x - 2y = 6.", "parts": [["(a) Find the slope of line L.", "Slope = 3/2", "Solve for y: -2y = -3x + 6, so y = (3/2)x - 3.", 6], ["(b) Write the equation of line P, parallel to L, through (2, 2).", "y = (3/2)x - 1", "Parallel means the same slope, 3/2.\n2 = (3/2)(2) + b, so 2 = 3 + b and b = -1.", 6], ["(c) Write the equation of line Q, perpendicular to L, through (3, 1).", "y = -(2/3)x + 3", "Negative reciprocal of 3/2 is -2/3.\n1 = (-2/3)(3) + b, so 1 = -2 + b and b = 3.", 6], ["(d) Graph all three lines.", "L goes through (2, 0) and (0, -3). P goes through (0, -1) and (2, 2). Q goes through (0, 3) and (3, 1).", "You need two points for each line. For L use the intercepts: y = 0 gives x = 2, x = 0 gives y = -3.", 2]], "graph": [[3, 2, -3, "L"], [3, 2, -1, "P"], [-2, 3, 3, "Q"]]}, {"title": "Free Response 2: Equations and absolute value", "intro": "Show your work and box each answer.", "parts": [["(a) Solve: -3a - (3/4)(-8) + 1/2 = (1/2)a - 1/2", "a = 2", "Simplify: -3a + 6 + 1/2 = (1/2)a - 1/2.\nSubtract (1/2)a: -(7/2)a + 6 + 1/2 = -1/2.\nSubtract 1/2, then 6: -(7/2)a = -7.\nMultiply by -2/7: a = 2.", 7], ["(b) Solve: (3x - 2)/7 = (x + 4)/4", "x = 36/5", "Cross multiply: 4(3x - 2) = 7(x + 4).\n12x - 8 = 7x + 28.\n5x = 36, so x = 36/5. You can leave it as a fraction.", 7], ["(c) Evaluate 4|3a - 2b| - 7c when a = -2, b = 4, c = -3.", "77", "3(-2) - 2(4) = -6 - 8 = -14.\n|-14| = 14.\n4(14) - 7(-3) = 56 + 21 = 77.", 6]]}, {"title": "Free Response 3: Inequalities and inverses", "intro": "Solve, and graph each inequality on a number line.", "parts": [["(a) Solve and graph: -(5/2)(t + 4) + 3 > -7", "t < 0. Open circle at 0, shaded left.", "Distribute: -(5/2)t - 10 + 3 > -7.\n-(5/2)t - 7 > -7.\nAdd 7: -(5/2)t > 0.\nMultiply by -2/5 and FLIP the sign: t < 0.", 7, {"a": 0, "ao": 1, "dir": "L"}], ["(b) Solve and graph: t/3 + 2 > 4  or  -2t - 3 > 5", "t > 6 or t < -4. Open circles at -4 and 6, shaded outward.", "First: t/3 > 2, so t > 6.\nSecond: -2t > 8. Divide by -2 and FLIP: t < -4.", 7, {"a": -4, "ao": 1, "b": 6, "bo": 1, "type": "out"}], ["(c) Find the inverse of f(x) = (9 - 5x)/4.", "f inverse of x = (9 - 4x)/5", "y = (9 - 5x)/4.\nSwitch: x = (9 - 5y)/4.\n4x = 9 - 5y, so 5y = 9 - 4x.\ny = (9 - 4x)/5.", 6]]}]};
+const $=s=>document.querySelector(s),app=$('#app');
+const KEY='trainer_'+D.key;
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.box=S.box||{};S.best=S.best||{};S.miss=S.miss||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cards=D.cards.map((c,i)=>({i,g:c[0],t:c[1],d:c[2]}));
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const escn=s=>esc(s).replace(/\n/g,'<br>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ').trim();
+const mastered=()=>cards.filter(c=>(S.box[c.i]||0)>=2).length;
+function miss(label,ans){S.miss[label]=ans;save()}
+function unmiss(label){if(S.miss[label]){delete S.miss[label];save()}}
+function head(title,extra){return `<div class="top"><button class="ghost" onclick="home()">&larr; Menu</button><span class="pill">${extra||''}</span></div><h2>${title}</h2>`}
+
+function home(){
+  const m=mastered(),n=cards.length,nm=Object.keys(S.miss).length;
+  const sp=D.key==='spanish';
+  app.innerHTML=`<div class="card"><b>Cards mastered: ${m} of ${n}</b><div class="bar"><i style="width:${Math.round(100*m/n)}%"></i></div>
+  <div class="score"><span>Best drive: ${S.best.td||0} TD</span><span>Best match: ${S.best.match?S.best.match+'s':'none yet'}</span><span>Best final: ${S.best.final!=null?S.best.final+'%':'none yet'}</span></div></div>
+  <div class="card"><b>Game plan (about an hour)</b><ul><li>Flashcards, one unit at a time, until the bar moves.</li><li>Blitz Drive until you score 3 touchdowns.</li><li>${sp?'Verb Drill and Clock Drill, 20 each.':'Put It In Order, 5 rounds.'}</li><li>Short Answer, 10 questions, out loud.</li><li>Practice Final. Aim for 85% or better.</li><li>Finish with your Trouble List.</li></ul></div>
+  <div class="tiles">
+  <button class="tile" onclick="flashPick()"><b>Flashcards</b><span>Tap to flip. Cards you miss come back.</span></button>
+  <button class="tile" onclick="drive()"><b>Blitz Drive</b><span>Right answer = 10 yards. Three misses and you punt.</span></button>
+  <button class="tile" onclick="match()"><b>Match Up</b><span>Pair them fast. Beat your time.</span></button>
+  <button class="tile" onclick="tfGame()"><b>True or False</b><span>Quick calls, with the why.</span></button>
+  ${sp?`<button class="tile" onclick="verbDrill()"><b>Verb Drill</b><span>Type the right form of ser, estar, ir, -AR, -ER.</span></button>
+  <button class="tile" onclick="clockDrill()"><b>Clock Drill</b><span>Read the clock in Spanish.</span></button>
+  <button class="tile" onclick="fillGame()"><b>Fill in the Blank</b><span>Same style as the final.</span></button>`:
+  `<button class="tile" onclick="orderGame()"><b>Put It In Order</b><span>Tap events from earliest to latest.</span></button>`}
+  <button class="tile" onclick="explainGame()"><b>Short Answer</b><span>${sp?'Answer out loud in Spanish, then check.':'The teacher\'s own questions. Say it, then check.'}</span></button>
+  <button class="tile" onclick="trouble()"><b>Trouble List (${nm})</b><span>Everything you have missed.</span></button>
+  <button class="tile wide pri" onclick="finalTest()"><b>Practice Final</b><span style="color:#fff">25 mixed questions, scored, with a review of misses.</span></button>
+  </div>
+  <p class="sub" style="margin-top:16px">Progress saves on this phone or computer. <a href="#" onclick="if(confirm('Erase all progress for this class?')){localStorage.removeItem(KEY);location.reload()}return false">Reset</a></p>`;
+  scrollTo(0,0);
+}
+
+/* ---------- Flashcards (Leitner boxes) ---------- */
+function flashPick(){
+  const rows=D.groups.map(g=>{const cs=cards.filter(c=>c.g===g),m=cs.filter(c=>(S.box[c.i]||0)>=2).length;
+    return `<button style="width:100%;margin:5px 0;text-align:left" onclick="flash('${esc(g)}')"><b>${esc(g)}</b><br><span class="pill">${m} of ${cs.length} mastered</span></button>`}).join('');
+  app.innerHTML=head('Flashcards')+`<button class="pri" style="width:100%" onclick="flash('')">All units, weakest first</button>${rows}`;scrollTo(0,0);
+}
+function flash(g){
+  let pool=cards.filter(c=>!g||c.g===g);
+  let q=shuf(pool).sort((a,b)=>(S.box[a.i]||0)-(S.box[b.i]||0)).slice(0,g?pool.length:20),done=0,total=q.length,rev=false;
+  function show(){
+    if(!q.length){app.innerHTML=head('Flashcards')+`<div class="card"><div class="big">Set done</div><p style="text-align:center">${mastered()} of ${cards.length} cards mastered overall.</p><div class="row"><button class="pri" onclick="flash('${esc(g)}')">Run it again</button><button onclick="flashPick()">Pick a unit</button></div></div>`;return}
+    const c=q[0];let flipped=false;
+    const front=rev?c.d:c.t,back=rev?c.t:c.d;
+    app.innerHTML=head('Flashcards',`${done} of ${total} done`)+`<div class="card flash" id="fc"><div class="pill">${esc(c.g)}</div><div class="t">${esc(front)}</div><div class="d" id="bk" style="display:none">${esc(back)}</div><div class="h" id="hint">Say the answer out loud, then tap to flip</div></div>
+    <div class="row" id="rate" style="visibility:hidden"><button onclick="window._r(0)">Not yet</button><button class="pri" onclick="window._r(1)">Got it</button></div>
+    <p class="sub" style="margin-top:14px"><a href="#" id="rv">${rev?'Show the term first':'Show the meaning first (harder)'}</a></p>`;
+    $('#fc').onclick=()=>{flipped=true;$('#bk').style.display='';$('#hint').style.display='none';$('#rate').style.visibility='visible'};
+    $('#rv').onclick=e=>{e.preventDefault();rev=!rev;show()};
+    window._r=ok=>{q.shift();if(ok){S.box[c.i]=Math.min(3,(S.box[c.i]||0)+1);done++;unmiss(c.t)}else{S.box[c.i]=0;miss(c.t,c.d);q.splice(Math.min(3,q.length),0,c)}save();show()};
+  }
+  show();
+}
+
+/* ---------- Question builders ---------- */
+function cardQ(){
+  const c=pick(cards.filter(c=>c.g!=='Grammar Rules'||Math.random()<.5));
+  const same=cards.filter(x=>x.g===c.g&&x.i!==c.i);
+  const rev=Math.random()<.5;
+  const wrong=shuf(same).slice(0,3);
+  return rev?{q:c.t,a:c.d,o:shuf([c.d,...wrong.map(x=>x.d)]),label:c.t,ans:c.d}:{q:c.d,a:c.t,o:shuf([c.t,...wrong.map(x=>x.t)]),label:c.t,ans:c.d};
+}
+function mcQ(){const m=pick(D.mcq);return {q:m[0],a:m[1],o:shuf([m[1],...m[2]]),label:m[0],ans:m[1]}}
+function tfQ(){const t=pick(D.tf);return {q:t[0],a:t[1]?'True':'False',o:['True','False'],why:t[2],label:t[0],ans:(t[1]?'True':'False')+(t[2]?'. '+t[2]:'')}}
+function anyQ(){const r=Math.random();return r<.45?mcQ():r<.8?cardQ():tfQ()}
+function ask(Q,host,cb){
+  host.innerHTML=`<div class="q">${esc(Q.q)}</div><div class="opts">${Q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  host.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const ok=Q.o[b.dataset.i]===Q.a;
+    host.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(Q.o[x.dataset.i]===Q.a)x.classList.add('right')});
+    if(!ok){b.classList.add('wrong');miss(Q.label,Q.ans)}else unmiss(Q.label);
+    const fb=host.querySelector('#fb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML=(ok?'Correct. ':'Not quite. ')+esc(Q.why||'')+` <button class="pri" id="nx" style="float:right;min-height:40px;padding:8px 16px">Next</button>`;
+    host.querySelector('#nx').onclick=()=>cb(ok);
+  });
+}
+
+/* ---------- Blitz Drive ---------- */
+function drive(){
+  let yd=20,td=0,missLeft=3,streak=0;
+  app.innerHTML=head('Blitz Drive')+`<div class="score"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div><div class="field"><div class="ez">TD</div><div class="ball" id="ball"></div></div><div class="card" id="qh"></div>`;
+  function hud(){$('#s1').textContent='Touchdowns: '+td;$('#s2').textContent='Ball on the '+(yd<=50?yd:100-yd)+(yd>50?' (their side)':'');$('#s3').textContent='Misses left: '+missLeft;$('#ball').style.left=Math.min(yd,96)*.92+'%'}
+  function next(){hud();ask(anyQ(),$('#qh'),ok=>{
+    if(ok){streak++;yd+=streak>=3?15:10;if(yd>=100){td++;yd=20;missLeft=3;if(td>(S.best.td||0)){S.best.td=td;save()}}}
+    else{streak=0;missLeft--;if(missLeft<=0){hud();$('#qh').innerHTML=`<div class="big">Drive over</div><p style="text-align:center">${td} touchdown${td==1?'':'s'}. Best: ${S.best.td||0}.</p><div class="row"><button class="pri" onclick="drive()">New drive</button><button onclick="trouble()">See what I missed</button></div>`;return}}
+    next()})}
+  next();
+}
+
+/* ---------- Match ---------- */
+function match(){
+  const g=pick(D.groups),cs=shuf(cards.filter(c=>c.g===g&&c.t.length<40&&c.d.length<110)).slice(0,6);
+  const tiles=shuf(cs.flatMap(c=>[{k:c.i,x:c.t},{k:c.i,x:c.d}]));
+  let sel=null,left=cs.length,t0=Date.now(),errs=0;
+  app.innerHTML=head('Match Up',esc(g))+`<div class="score"><span id="tm">0s</span><span id="er">Misses: 0</span></div><div class="grid">${tiles.map((t,i)=>`<button data-i="${i}">${esc(t.x)}</button>`).join('')}</div>`;
+  const iv=setInterval(()=>{const e=$('#tm');if(!e){clearInterval(iv);return}e.textContent=Math.round((Date.now()-t0)/1000)+'s'},500);
+  app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('gone'))return;
+    if(sel===b){b.classList.remove('sel');sel=null;return}
+    if(!sel){sel=b;b.classList.add('sel');return}
+    const a=tiles[sel.dataset.i],c=tiles[b.dataset.i];
+    if(a.k===c.k){sel.classList.add('gone');b.classList.add('gone');sel=null;left--;
+      if(!left){clearInterval(iv);const s=Math.round((Date.now()-t0)/1000)+errs*3;if(!S.best.match||s<S.best.match){S.best.match=s;save()}
+        app.innerHTML=head('Match Up')+`<div class="card"><div class="big">${s}s</div><p style="text-align:center">${errs} miss${errs==1?'':'es'} (3 seconds added for each). Best: ${S.best.match}s.</p><div class="row"><button class="pri" onclick="match()">Another round</button><button onclick="home()">Menu</button></div></div>`}}
+    else{errs++;$('#er').textContent='Misses: '+errs;b.classList.add('wrong');const s=sel;s.classList.add('wrong');sel=null;setTimeout(()=>{b.classList.remove('wrong');s.classList.remove('wrong','sel')},500)}
+  });
+}
+
+/* ---------- True / False ---------- */
+function tfGame(){
+  const qs=shuf(D.tf).slice(0,15);let i=0,sc=0;
+  app.innerHTML=head('True or False')+`<div class="card" id="qh"></div>`;
+  (function next(){
+    if(i>=qs.length){$('#qh').innerHTML=`<div class="big">${sc} / ${qs.length}</div><div class="row"><button class="pri" onclick="tfGame()">Again</button><button onclick="home()">Menu</button></div>`;return}
+    const t=qs[i];ask({q:t[0],a:t[1]?'True':'False',o:['True','False'],why:t[2],label:t[0],ans:(t[1]?'True':'False')+(t[2]?'. '+t[2]:'')},$('#qh'),ok=>{sc+=ok;i++;next()});
+  })();
+}
+
+/* ---------- Put it in order (history) ---------- */
+function orderGame(){
+  const set=pick(D.order),sh=shuf(set);let picked=[];
+  app.innerHTML=head('Put It In Order')+`<div class="card ord"><p>Tap the steps in order, <b>first</b> to <b>last</b>.</p><div id="ol"></div><div class="fb" id="fb"></div><div class="row"><button id="clr">Clear</button><button class="pri" id="chk" disabled>Check</button></div></div>`;
+  function draw(){$('#ol').innerHTML=sh.map((e,i)=>{const p=picked.indexOf(e);return `<button data-i="${i}" class="${p>=0?'picked':''}"><span class="n">${p>=0?p+1:''}</span>${esc(e)}</button>`}).join('');
+    $('#chk').disabled=picked.length<set.length;
+    $('#ol').querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=sh[b.dataset.i];const p=picked.indexOf(e);if(p>=0)picked.splice(p,1);else picked.push(e);draw()})}
+  $('#clr').onclick=()=>{picked=[];draw()};
+  $('#chk').onclick=()=>{const ok=picked.every((e,i)=>e===set[i]);const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
+    const lab='Order: '+set[0]+' ...';if(ok)unmiss(lab);else miss(lab,set.join('  >  '));
+    fb.innerHTML=(ok?'Correct order.':'Right order: <b>'+set.map(esc).join('</b> &rarr; <b>')+'</b>');
+    $('#chk').textContent='Next round';$('#chk').onclick=orderGame};
+  draw();
+}
+
+/* ---------- Typed answers (Spanish) ---------- */
+function typed(host,prompt,accepted,display,label,cb){
+  host.innerHTML=`<div class="q">${esc(prompt)}</div><input type="text" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer">
+  <div class="acc">${['á','é','í','ó','ú','ñ'].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div><button class="pri" id="go" style="width:100%">Check</button><div class="fb" id="fb"></div>`;
+  const inp=host.querySelector('#in');inp.focus();
+  host.querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{inp.value+=b.dataset.c;inp.focus()});
+  const check=()=>{const v=inp.value;if(!v.trim())return;const ok=accepted.includes(norm(v));const exact=v.trim().toLowerCase()===display.toLowerCase();
+    const fb=host.querySelector('#fb');fb.className='fb '+(ok?'ok':'no');inp.disabled=true;
+    fb.innerHTML=ok?(exact?'Correct.':'Correct. Watch the accent: <b>'+esc(display)+'</b>'):'Answer: <b>'+esc(display)+'</b>';
+    if(ok)unmiss(label);else miss(label,display);
+    const go=host.querySelector('#go');go.textContent='Next';go.onclick=()=>cb(ok);go.focus()};
+  host.querySelector('#go').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+}
+const PRON=['yo','tú','él / ella / usted','nosotros','ellos / ustedes'];
+const IRR={ser:['soy','eres','es','somos','son'],estar:['estoy','estás','está','estamos','están'],ir:['voy','vas','va','vamos','van']};
+const MEAN={ser:'to be',estar:'to be',ir:'to go',hablar:'to talk',estudiar:'to study',necesitar:'to need',caminar:'to walk',terminar:'to finish',llegar:'to arrive',tomar:'to drink',comer:'to eat',leer:'to read',comprender:'to understand'};
+function conj(v,p){if(IRR[v])return IRR[v][p];const st=v.slice(0,-2);return st+(v.endsWith('ar')?['o','as','a','amos','an']:['o','es','e','emos','en'])[p]}
+function verbDrill(){
+  let n=0,sc=0,streak=0;const verbs=Object.keys(MEAN);
+  app.innerHTML=head('Verb Drill')+`<div class="score"><span id="s1"></span><span id="s2"></span></div><div class="card" id="qh"></div>
+  <div class="card"><b>Cheat sheet</b><table><tr><th></th><th>ser</th><th>estar</th><th>ir</th><th>-AR</th><th>-ER</th></tr>
+  ${PRON.map((p,i)=>`<tr><td>${p.split(' ')[0]}</td><td>${IRR.ser[i]}</td><td>${IRR.estar[i]}</td><td>${IRR.ir[i]}</td><td>-${['o','as','a','amos','an'][i]}</td><td>-${['o','es','e','emos','en'][i]}</td></tr>`).join('')}</table><p class="sub">Try to stop looking at this after ten in a row.</p></div>`;
+  (function next(){$('#s1').textContent='Score: '+sc+' of '+n;$('#s2').textContent='Streak: '+streak;
+    const v=Math.random()<.5?pick(['ser','estar','ir']):pick(verbs),p=Math.floor(Math.random()*5),a=conj(v,p);
+    typed($('#qh'),`${PRON[p]}  +  ${v} (${MEAN[v]})`,[norm(a)],a,PRON[p].split(' ')[0]+' + '+v,ok=>{n++;sc+=ok;streak=ok?streak+1:0;next()})})();
+}
+const NUM=['','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'];
+const MINW={5:'cinco',10:'diez',15:'cuarto',20:'veinte',25:'veinticinco',30:'media'};
+function timeEs(h,m){let hh=h,t;if(m===0)t='';else if(m<=30)t=' y '+MINW[m];else{hh=h%12+1;t=' menos '+MINW[60-m]}return (hh===1?'Es la ':'Son las ')+NUM[hh]+t+'.'}
+function clockDrill(){
+  let n=0,sc=0;
+  app.innerHTML=head('Clock Drill')+`<div class="score"><span id="s1"></span></div><div class="card"><div class="clock" id="ck"></div><div id="qh"></div></div>
+  <div class="card"><b>The rule</b><ul><li>1:00 is <b>Es la una</b>. Every other hour is <b>Son las...</b></li><li>:01 to :30, <b>add</b> with <b>y</b>. :15 is <b>y cuarto</b>, :30 is <b>y media</b>.</li><li>:31 to :59, go to the <b>next hour</b> and <b>subtract</b> with <b>menos</b>.</li></ul></div>`;
+  (function next(){$('#s1').textContent='Score: '+sc+' of '+n;
+    const h=1+Math.floor(Math.random()*12),m=pick([0,5,10,15,20,25,30,35,40,45,50,55]),a=timeEs(h,m);
+    $('#ck').textContent=h+':'+String(m).padStart(2,'0');
+    const w=new Set();const alt=[timeEs(h%12+1,m),timeEs(h,(m+30)%60),timeEs(h===1?12:h-1,m),timeEs(h,m===0?15:60-m===m?15:60-m),a.replace(/^Es la/,'Son las').replace(/^Son las una/,'Son las una'),timeEs(h,m===0?30:0)];
+    shuf(alt).forEach(x=>{if(x!==a&&w.size<3)w.add(x)});
+    ask({q:'What time is it?',a,o:shuf([a,...w]),label:'Time '+h+':'+String(m).padStart(2,'0'),ans:a},$('#qh'),ok=>{n++;sc+=ok;next()})})();
+}
+function fillGame(){
+  const qs=shuf(D.fill).slice(0,15);let i=0,sc=0;
+  app.innerHTML=head('Fill in the Blank')+`<div class="score"><span id="s1"></span></div><div class="card" id="qh"></div>`;
+  (function next(){$('#s1').textContent='Question '+Math.min(i+1,qs.length)+' of '+qs.length+'   Score: '+sc;
+    if(i>=qs.length){$('#qh').innerHTML=`<div class="big">${sc} / ${qs.length}</div><div class="row"><button class="pri" onclick="fillGame()">Again</button><button onclick="home()">Menu</button></div>`;return}
+    const f=qs[i];typed($('#qh'),f[0],f[1],f[2],f[0],ok=>{sc+=ok;i++;next()})})();
+}
+
+/* ---------- Practice final ---------- */
+function finalTest(){
+  const sp=D.key==='spanish';
+  let qs=[...shuf(D.tf).slice(0,sp?6:9).map(t=>({k:'mc',Q:{q:'True or False: '+t[0],a:t[1]?'True':'False',o:['True','False'],why:t[2],label:t[0],ans:(t[1]?'True':'False')+(t[2]?'. '+t[2]:'')}})),
+    ...shuf(D.mcq).slice(0,sp?8:10).map(m=>({k:'mc',Q:{q:m[0],a:m[1],o:shuf([m[1],...m[2]]),label:m[0],ans:m[1]}})),
+    ...Array.from({length:sp?4:6},()=>({k:'mc',Q:cardQ()})),
+    ...(sp?shuf(D.fill).slice(0,7).map(f=>({k:'ty',f})):[])];
+  qs=qs.slice(0,25);let i=0,sc=0;const missed=[];
+  app.innerHTML=head('Practice Final')+`<div class="score"><span id="s1"></span></div><div class="bar"><i id="pb" style="background:var(--accent2)"></i></div><div class="card" id="qh"></div>`;
+  (function next(){
+    $('#pb').style.width=Math.round(100*i/qs.length)+'%';
+    if(i>=qs.length){const pct=Math.round(100*sc/qs.length);if(S.best.final==null||pct>S.best.final){S.best.final=pct;save()}
+      $('#s1').textContent='';$('#qh').innerHTML=`<div class="big">${pct}%</div><p style="text-align:center">${sc} of ${qs.length} correct. ${pct>=90?'That is an A. Run it once more to make sure it was not luck.':pct>=80?'Solid. Clean up the misses below and run it again.':'Go through the misses below, do the flashcards for those units, then retake it.'}</p>
+      ${missed.map(m=>`<div class="miss"><b>${esc(m[0])}</b><br>${esc(m[1])}</div>`).join('')}<div class="row" style="margin-top:12px"><button class="pri" onclick="finalTest()">Retake</button><button onclick="home()">Menu</button></div>`;return}
+    $('#s1').textContent='Question '+(i+1)+' of '+qs.length;
+    const q=qs[i];const cb=ok=>{sc+=ok;if(!ok)missed.push(q.k==='mc'?[q.Q.q,q.Q.ans]:[q.f[0],q.f[2]]);i++;next()};
+    if(q.k==='mc')ask(q.Q,$('#qh'),cb);else typed($('#qh'),q.f[0],q.f[1],q.f[2],q.f[0],cb)})();
+}
+
+/* ---------- Short answer ---------- */
+function explainGame(){
+  const qs=shuf(D.explain).slice(0,10);let i=0,sc=0;
+  app.innerHTML=head('Short Answer')+`<div class="score"><span id="s1"></span></div><div class="card" id="qh"></div>`;
+  (function next(){
+    if(i>=qs.length){$('#s1').textContent='';$('#qh').innerHTML=`<div class="big">${sc} / ${qs.length}</div><p style="text-align:center">The ones you missed are on your Trouble List.</p><div class="row"><button class="pri" onclick="explainGame()">10 more</button><button onclick="home()">Menu</button></div>`;return}
+    $('#s1').textContent='Question '+(i+1)+' of '+qs.length;const q=qs[i];
+    $('#qh').innerHTML=`<div class="q">${esc(q[0])}</div><p class="sub">Say your full answer out loud, or write it on paper, before you look.</p><button class="pri" id="sh" style="width:100%">Show the model answer</button><div id="ans" style="display:none"><div class="card" style="background:var(--soft)">${esc(q[1])}</div><p class="sub">Be honest. Did you hit the main points?</p><div class="row"><button id="no">Not yet</button><button class="pri" id="yes">Got it</button></div></div>`;
+    $('#sh').onclick=()=>{$('#sh').style.display='none';$('#ans').style.display=''};
+    $('#yes').onclick=()=>{sc++;unmiss(q[0]);i++;next()};$('#no').onclick=()=>{miss(q[0],q[1]);i++;next()};
+  })();
+}
+
+/* ---------- Trouble list ---------- */
+function trouble(){
+  const ks=Object.keys(S.miss);
+  app.innerHTML=head('Trouble List')+(ks.length?`<p class="sub">These leave the list when you get them right. Read each one out loud.</p><div class="card">${ks.map(k=>`<div class="miss"><b>${esc(k)}</b><br>${escn(S.miss[k])}</div>`).join('')}</div><button onclick="if(confirm('Clear the list?')){S.miss={};save();trouble()}">Clear the list</button>`:`<div class="card">Nothing here yet. Miss a question in any game and it lands here.</div>`);
+  scrollTo(0,0);
+}
+/* ================= Algebra engine ================= */
+S.sk=S.sk||{};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v=0;while(!v)v=ri(a,b);return v};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const fr=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):n+'/'+d};
+const sg=n=>n<0?'- '+Math.abs(n):'+ '+n;
+const tl=n=>n===0?'':' '+sg(n);
+const cx=(n,v)=>n===1?v:n===-1?'-'+v:n+v;
+function coef(n,d){const s=fr(n,d);if(s==='1')return'';if(s==='-1')return'-';return s.includes('/')?(s[0]==='-'?'-('+s.slice(1)+')':'('+s+')'):s}
+function tail(n,d){const s=fr(n,d);if(s==='0')return'';return s[0]==='-'?' - '+s.slice(1):' + '+s}
+const lineS=(mn,md,bn,bd=1)=>mn===0?'y = '+fr(bn,bd):('y = '+coef(mn,md)+'x'+tail(bn,bd));
+const money=v=>'$'+v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const num=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function mk(topic,q,a,wr,why,extra){a=String(a);const seen=new Set([a]),w=[];for(const x of wr.map(String)){if(!seen.has(x)){seen.add(x);w.push(x)}}
+  return Object.assign({topic,q,a,o:shuf([a,...w.slice(0,3)]),why,label:q,ans:a+(why?'\n'+why:'')},extra||{})}
+
+/* ---- pictures ---- */
+function nl(s){const two=s.b!=null,lo=Math.min(s.a,two?s.b:s.a)-3,hi=Math.max(s.a,two?s.b:s.a)+3,W=300,X=v=>14+(v-lo)*(W-28)/(hi-lo),R='#c0392b';
+  let h=`<svg viewBox="0 0 ${W} 44" style="width:100%;max-width:340px;display:block"><line x1="2" y1="16" x2="${W-2}" y2="16" stroke="currentColor" stroke-width="1.5"/>`;
+  for(let v=lo;v<=hi;v++)h+=`<line x1="${X(v)}" y1="12" x2="${X(v)}" y2="20" stroke="currentColor"/><text x="${X(v)}" y="36" font-size="${hi-lo>12?8:10}" text-anchor="middle" fill="currentColor">${v}</text>`;
+  const seg=(x1,x2)=>`<line x1="${x1}" y1="16" x2="${x2}" y2="16" stroke="${R}" stroke-width="5"/>`;
+  const arr=(x,d)=>`<path d="M${x} 16 l${-9*d} -6 v12 z" fill="${R}"/>`;
+  const dot=(v,o)=>`<circle cx="${X(v)}" cy="16" r="5.5" fill="${o?'var(--card)':R}" stroke="${R}" stroke-width="2.5"/>`;
+  const ray=(v,d)=>d>0?seg(X(v),W-10)+arr(W-1,1):seg(10,X(v))+arr(1,-1);
+  if(!two)h+=ray(s.a,s.dir==='R'?1:-1)+dot(s.a,s.ao);
+  else if(s.type==='in')h+=seg(X(s.a),X(s.b))+dot(s.a,s.ao)+dot(s.b,s.bo);
+  else h+=ray(s.a,-1)+ray(s.b,1)+dot(s.a,s.ao)+dot(s.b,s.bo);
+  return h+'</svg>'}
+function nlText(s){const c=o=>o?'Open':'Closed';if(s.b==null)return `${c(s.ao)} circle at ${s.a}, shaded ${s.dir==='R'?'right':'left'}`;
+  return s.type==='in'?`${c(s.ao)} circles at ${s.a} and ${s.b}, shaded between`:`${c(s.ao)} circles at ${s.a} and ${s.b}, shaded outward (two rays)`}
+function graph(lines){const c=v=>120+v*17,y=v=>120-v*17,col=['#c0392b','#1f6fb2','#2e8b57'];
+  let h=`<svg viewBox="0 0 240 240" style="width:240px;max-width:100%;display:block;margin:0 auto 10px">`;
+  for(let i=-6;i<=6;i++)h+=`<line x1="${c(i)}" y1="${y(-6)}" x2="${c(i)}" y2="${y(6)}" stroke="var(--line)"/><line x1="${c(-6)}" y1="${y(i)}" x2="${c(6)}" y2="${y(i)}" stroke="var(--line)"/>`;
+  h+=`<line x1="${c(-6)}" y1="${y(0)}" x2="${c(6)}" y2="${y(0)}" stroke="currentColor" stroke-width="1.6"/><line x1="${c(0)}" y1="${y(-6)}" x2="${c(0)}" y2="${y(6)}" stroke="currentColor" stroke-width="1.6"/>`;
+  for(const v of [-6,-4,-2,2,4,6])h+=`<text x="${c(v)}" y="${y(0)+11}" font-size="8" text-anchor="middle" fill="currentColor">${v}</text><text x="${c(0)-4}" y="${y(v)+3}" font-size="8" text-anchor="end" fill="currentColor">${v}</text>`;
+  h+=`<clipPath id="cp"><rect x="${c(-6)}" y="${y(6)}" width="204" height="204"/></clipPath>`;
+  lines.forEach((L,i)=>{const m=L[0]/L[1],b=L[2],k=col[i%3];h+=`<line clip-path="url(#cp)" x1="${c(-7)}" y1="${y(-7*m+b)}" x2="${c(7)}" y2="${y(7*m+b)}" stroke="${k}" stroke-width="2.5"/>`;
+    if(L[3]){let px=5;while(px>-6&&Math.abs(m*px+b)>5.3)px--;h+=`<text x="${c(px)+5}" y="${y(m*px+b)-5}" font-size="12" font-weight="700" fill="${k}">${L[3]}</text>`}
+    if(L[4])for(const p of L[4])h+=`<circle cx="${c(p[0])}" cy="${y(p[1])}" r="4" fill="${k}"/>`});
+  return h+'</svg>'}
+
+/* ---- generators ---- */
+const OPS=['<','>','\u2264','\u2265'],FLIP={'<':'>','>':'<','\u2264':'\u2265','\u2265':'\u2264'},OPEN=o=>o==='<'||o==='>';
+function ineqBase(){const a=ri(2,6),t0=ri(-6,6),b=nz(-9,9),op=pick(OPS),c=-a*t0+b,sol=FLIP[op];
+  return {q:`${-a}t ${sg(b)} ${op} ${c}`,a,t0,b,c,op,sol,spec:{a:t0,ao:OPEN(op)?1:0,dir:(sol==='>'||sol==='\u2265')?'R':'L'},
+   why:`Subtract ${b} from both sides: ${-a}t ${op} ${c-b}.\nDivide by ${-a} and FLIP the sign: t ${sol} ${t0}.`}}
+function compBase(){const p=ri(2,4),A=p*ri(1,3),q=ri(1,5),a=ri(2,4),B=-ri(1,5),k=ri(1,6),op=pick(['>','\u2265']),lo=FLIP[op];
+  return {q:`t/${p} + ${q} ${op} ${A/p+q}   or   ${-a}t - ${k} ${op} ${-a*B-k}`,A,B,op,lo,spec:{a:B,ao:OPEN(op)?1:0,b:A,bo:OPEN(op)?1:0,type:'out'},
+   ans:`t ${lo} ${B} or t ${op} ${A}`,why:`First: t/${p} ${op} ${A/p}, so t ${op} ${A}.\nSecond: ${-a}t ${op} ${-a*B}. Divide by ${-a} and FLIP: t ${lo} ${B}.`}}
+function absIneqBase(){const m=nz(-4,4),h=ri(1,5),op=pick(OPS),inn=op==='<'||op==='\u2264',o=OPEN(op)?1:0,lo=m-h,hi=m+h;
+  const strict=o?'<':'\u2264',gs=o?'>':'\u2265';
+  return {q:`|x ${sg(-m)}| ${op} ${h}`,m,h,op,inn,lo,hi,spec:{a:lo,ao:o,b:hi,bo:o,type:inn?'in':'out'},
+   ans:inn?`${lo} ${strict} x ${strict} ${hi}`:`x ${strict} ${lo} or x ${gs} ${hi}`,
+   wrong:inn?[`x ${strict} ${lo} or x ${gs} ${hi}`,`x ${strict} ${hi}`,`${-hi} ${strict} x ${strict} ${hi}`,`${lo-1} ${strict} x ${strict} ${hi+1}`,`${-h} ${strict} x ${strict} ${h}`]:[`${lo} ${strict} x ${strict} ${hi}`,`x ${gs} ${hi}`,`x ${strict} ${-hi} or x ${gs} ${hi}`,`x ${strict} ${-h} or x ${gs} ${h}`,`x ${gs} ${lo} or x ${strict} ${hi}`],
+   why:inn?`Less than means AND (the inside): ${-h} ${strict} x ${sg(-m)} ${strict} ${h}.\n${m>0?'Add':'Subtract'} ${Math.abs(m)} everywhere: ${lo} ${strict} x ${strict} ${hi}.`:`Greater than means OR (the outside): x ${sg(-m)} ${strict} ${-h} or x ${sg(-m)} ${gs} ${h}.\n${m>0?'Add':'Subtract'} ${Math.abs(m)}: x ${strict} ${lo} or x ${gs} ${hi}.`}}
+function nlOpts(correct,others){const key=s=>'NL'+JSON.stringify(s),oh={},seen=new Set(),o=[];
+  for(const s of [correct,...others]){const k=key(s);if(!seen.has(k)&&o.length<4){seen.add(k);o.push(k);oh[k]=nl(s)}}
+  return {a:key(correct),o:shuf(o),oh}}
+function eqBase(){const x0=nz(-7,7),a=pick([2,3,4,5,-2,-3]),b=nz(-6,6),c=nz(-9,9);let d=pick([2,3,4,5,6,7,-2,-4]);if(d===a)d=a+1;const e=a*(x0+b)+c-d*x0;
+  const dx=cx(d,'x');return {q:`${a}(x ${sg(b)}) ${sg(c)} = ${dx}${tl(e)}`,x0,why:`Distribute: ${a}x ${sg(a*b)} ${sg(c)} = ${dx}${tl(e)}.\nCombine: ${a}x${tl(a*b+c)} = ${dx}${tl(e)}.\nMove x terms: ${cx(a-d,'x')} = ${e-a*b-c}.\nx = ${x0}.`}}
+function propEqBase(){let a,b,c,e,f;do{a=ri(2,5);b=nz(-6,6);c=ri(2,9);e=nz(-6,6);f=ri(2,9)}while(f*a===c||c===f);const n=c*e-f*b,d=f*a-c;
+  return {q:`(${a}x ${sg(b)})/${c} = (x ${sg(e)})/${f}`,n,d,ans:'x = '+fr(n,d),why:`Cross multiply: ${f}(${a}x ${sg(b)}) = ${c}(x ${sg(e)}).\nDistribute: ${f*a}x ${sg(f*b)} = ${c}x ${sg(c*e)}.\n${cx(d,'x')} = ${n}.\nx = ${fr(n,d)}.`}}
+function evalBase(){const k=ri(2,5),p=ri(2,4),q=ri(2,4),r=ri(2,7),a=nz(-4,4),b=nz(-5,5),c=nz(-4,4),ins=p*a-q*b,v=k*Math.abs(ins)-r*c;
+  return {q:`Evaluate ${k}|${p}a - ${q}b| - ${r}c when a = ${a}, b = ${b}, c = ${c}.`,v,ins,k,r,c,why:`Inside: ${p}(${a}) - ${q}(${b}) = ${p*a} ${sg(-q*b)} = ${ins}.\nAbsolute value: |${ins}| = ${Math.abs(ins)}.\n${k}(${Math.abs(ins)}) - ${r}(${c}) = ${k*Math.abs(ins)} ${sg(-r*c)} = ${v}.`}}
+function invBase(){if(Math.random()<.5){const a=pick([2,3,4,5,-2,-3]),b=nz(-9,9);const N=b>0?`x - ${b}`:`x + ${-b}`,M=b>0?`x + ${b}`:`x - ${-b}`;
+    return {q:`f(x) = ${a}x ${sg(b)}`,ans:`(${N})/${a}`,wrong:[`(${M})/${a}`,`x/${a} ${sg(b)}`,`${a}x ${sg(-b)}`,`${a}(${N})`,`1/(${a}x ${sg(b)})`],why:`y = ${a}x ${sg(b)}.\nSwitch x and y: x = ${a}y ${sg(b)}.\n${N} = ${a}y.\ny = (${N})/${a}.`}}
+  let p,q,r;do{p=ri(2,9);q=ri(2,7);r=ri(2,7)}while(q===r||p===q||p===r);
+  return {q:`f(x) = (${p} - ${q}x)/${r}`,ans:`(${p} - ${r}x)/${q}`,wrong:[`(${p} + ${r}x)/${q}`,`(${r}x - ${p})/${q}`,`(${r} - ${p}x)/${q}`,`${r}/(${p} - ${q}x)`,`(${p} - ${q}x)/${r}`,`(${q} - ${r}x)/${p}`],why:`y = (${p} - ${q}x)/${r}.\nSwitch x and y: x = (${p} - ${q}y)/${r}.\nMultiply by ${r}: ${r}x = ${p} - ${q}y.\n${q}y = ${p} - ${r}x.\ny = (${p} - ${r}x)/${q}.`}}
+function lineBase(){const mn=pick([1,2,3,-1,-2,-3,1,3,-3,2,-2,5]),md=pick([1,2,2,3,4]);const g=gcd(mn,md);return [mn/g,md/g]}
+
+const GEN=[
+{n:'Proportions',f(){let a,b;do{a=ri(2,7);b=ri(2,5)}while(a===b);const k=ri(2,6),[x,y]=pick([['flour','sugar'],['red paint','white paint'],['drink mix','water'],['rice','beans']]);
+  return mk(this.n,`A recipe uses ${a} cups of ${x} for every ${b} cups of ${y}. How much ${x} is needed for ${b*k} cups of ${y}?`,a*k+' cups',[b*k+' cups',(a*k+b)+' cups',(a+b*k)+' cups',a*b+' cups',(a*k-a)+' cups',(a*k+1)+' cups'],`Proportion: ${a}/${b} = x/${b*k}.\nCross multiply: ${b}x = ${a*b*k}.\nx = ${a*k}.`,{num:a*k})}},
+{n:'Sales tax',f(){const p=20*ri(4,45),r=pick([6.5,7.25,8,8.25,8.75,9.5]),tax=Math.round(p*r)/100,t=p+tax,it=pick(['tablet','pair of cleats','helmet','jacket','speaker']);
+  return mk(this.n,`A ${it} costs $${p} before tax. The sales tax rate is ${r}%. What is the total cost?`,money(t),[money(tax),money(p+r),money(p+tax*10),money(p-tax),money(p+tax/10),money(p+tax+10)],`${r}% as a decimal is ${(r/100).toFixed(4).replace(/0+$/,'')}.\nTax = ${p} x ${(r/100).toFixed(4).replace(/0+$/,'')} = ${tax.toFixed(2)}.\nTotal = ${p} + ${tax.toFixed(2)} = ${t.toFixed(2)}.`,{num:t})}},
+{n:'Intercepts',f(){let A,B;do{A=nz(-6,6);B=nz(-6,6)}while(Math.abs(A)===Math.abs(B)||Math.abs(A)===1||Math.abs(B)===1);const g=gcd(A,B),C=A*B/g*pick([1,1,2,-1]),xi=C/A,yi=C/B;
+  const f=(x,y)=>`x-intercept (${x}, 0), y-intercept (0, ${y})`;
+  return mk(this.n,`What are the x-intercept and y-intercept of ${A}x ${sg(B)}y = ${C}?`,f(xi,yi),[f(yi,xi),`x-intercept (0, ${xi}), y-intercept (${yi}, 0)`,f(-xi,-yi),f(A,B),f(xi,-yi),f(-xi,yi)],`x-intercept: let y = 0. ${A}x = ${C}, so x = ${xi}.\ny-intercept: let x = 0. ${B}y = ${C}, so y = ${yi}.`)}},
+{n:'Direct variation',f(){const d=pick([1,2,3,4]),n=nz(-5,5),x1=d*nz(-4,4);let x2;do{x2=d*nz(-5,5)}while(x2===x1);const y1=n*x1/d,y2=n*x2/d;
+  return mk(this.n,`y varies directly with x, and y = ${y1} when x = ${x1}. What is y when x = ${x2}?`,y2,[-y2,y1+(x2-x1),fr(y1*x1,x2),fr(x1*x2,y1),y2+d,y1*x2,y2*2],`y = kx. ${y1} = k(${x1}), so k = ${fr(n,d)}.\ny = (${fr(n,d)})(${x2}) = ${y2}.`,{num:y2})}},
+{n:'Unit conversion',f(){const t=ri(0,2);if(t===0){const v=5*ri(3,14),a=v*88;return mk(this.n,`Convert ${v} miles per hour to feet per minute.`,num(a)+' ft/min',[num(v*5280*60)+' ft/min',num(v*60)+' ft/min',num(v*5280)+' ft/min',num(Math.round(v*5280/3600))+' ft/min',num(a+60)+' ft/min'],`${v} mi/hr x (5,280 ft / 1 mi) x (1 hr / 60 min).\n${v} x 5,280 / 60 = ${num(a)}.`,{num:a})}
+  if(t===1){const v=15*ri(1,5),a=v/15*22;return mk(this.n,`Convert ${v} miles per hour to feet per second.`,a+' ft/s',[num(v*88)+' ft/s',num(v*5280)+' ft/s',(v*60)+' ft/s',(a+15)+' ft/s',(v*4)+' ft/s'],`${v} mi/hr x (5,280 ft / 1 mi) x (1 hr / 3,600 s).\n${v} x 5,280 / 3,600 = ${a}.`,{num:a})}
+  const v=ri(5,10),a=v*180;return mk(this.n,`A receiver runs ${v} yards per second. How many feet per minute is that?`,num(a)+' ft/min',[num(v*60)+' ft/min',num(v*3)+' ft/min',num(v*20)+' ft/min',num(a*3)+' ft/min',num(a+90)+' ft/min'],`${v} yd/s x (3 ft / 1 yd) x (60 s / 1 min).\n${v} x 3 x 60 = ${num(a)}.`,{num:a})}},
+{n:'Order of operations',f(){const a=ri(2,6),e=ri(2,5),d=ri(1,6),c=d+e,b=e*e+nz(-6,12),v=a*(b-e*e);
+  return mk(this.n,`Evaluate: ${a}[${b} - (${c} - ${d})\u00b2]`,v,[a*(b-e)*(b-e),a*b-e*e,a*(b-2*e),a*(b+e*e),a*(b-c*c+d*d),v+a,-v],`Parentheses: ${c} - ${d} = ${e}.\nExponent: ${e}\u00b2 = ${e*e}.\nBracket: ${b} - ${e*e} = ${b-e*e}.\nMultiply: ${a} x ${b-e*e} = ${v}.`,{num:v})}},
+{n:'Number of solutions',f(){const a=ri(2,7),b=nz(-6,6),c=ri(2,9),d=nz(-8,8);let e;do{e=nz(-8,8)}while(e===d);const a2=ri(2,6),b2=ri(2,7),x0=nz(-6,6),p=ri(2,5),r=p+ri(1,4),q=nz(-9,9),s=p*x0+q-r*x0;
+  const inf=`${a}(x ${sg(b)}) = ${a}x ${sg(a*b)}`,n1=`${c}x ${sg(d)} = ${c}x ${sg(e)}`,n2=`${a2}(x + ${b2}) = ${a2}x + ${b2}`,one=`${p}x ${sg(q)} = ${r}x${tl(s)}`,one2=`${a}x ${sg(b)} = ${b}`;
+  const why=`${inf} simplifies to a TRUE statement (${a*b} = ${a*b}): infinitely many.\n${n1} gives ${d} = ${e}, false: no solution.\n${one} gives x = ${x0}: one solution.`;
+  return Math.random()<.6?mk(this.n,'Which equation has infinitely many solutions?',inf,[n1,n2,one],why):mk(this.n,'Which equation has no solution?',n1,[inf,one,one2],why)}},
+{n:'Slope from two points',f(){let x1,x2,y1,y2;do{x1=ri(-6,6);x2=ri(-6,6);y1=ri(-8,8);y2=ri(-8,8)}while(x1===x2||y1===y2);const dy=y2-y1,dx=x2-x1,m=fr(dy,dx);
+  return mk(this.n,`Find the slope of the line through (${x1}, ${y1}) and (${x2}, ${y2}).`,m,[fr(dx,dy),fr(-dy,dx),fr(-dx,dy),fr(y2+y1,(x2+x1)||1),fr(dy,dx+1||1),'0','undefined'],`m = (${y2} - ${y1<0?'('+y1+')':y1}) / (${x2} - ${x1<0?'('+x1+')':x1}) = ${dy} / ${dx} = ${m}.`,{num:dy/dx})}},
+{n:'Point-slope form',f(){let [mn,md]=lineBase();if(md===1&&Math.abs(mn)===1)mn*=2;const x1=nz(-6,6),y1=nz(-6,6);
+  const F=(yy,xx,n)=>`y ${sg(-yy)} = ${coef(n,md)}(x ${sg(-xx)})`;
+  return mk(this.n,`Which is the point-slope form of the line with slope ${fr(mn,md)} through (${x1}, ${y1})?`,F(y1,x1,mn),[F(y1,-x1,mn),F(-y1,x1,mn),F(-y1,-x1,mn),F(y1,x1,-mn),F(x1,y1,mn)],`Point-slope form: y - y1 = m(x - x1).\nPlug in m = ${fr(mn,md)}, x1 = ${x1}, y1 = ${y1}.\nSubtracting a negative turns into a plus.`)}},
+{n:'Slope from standard form',f(){let A,B;do{A=nz(-6,6);B=nz(-6,6)}while(Math.abs(A)===Math.abs(B));const C=B*nz(-4,4);
+  return mk(this.n,`What is the slope of the line ${cx(A,'x')} ${sg(B)}y = ${C}?`,fr(-A,B),[fr(A,B),fr(-B,A),fr(B,A),String(A),fr(C,B),String(-A)],`Solve for y: ${B}y = ${cx(-A,'x')}${tl(C)}.\nDivide by ${B}: ${lineS(-A,B,C,B)}.\nThe slope is ${fr(-A,B)}.`,{num:-A/B})}},
+{n:'Parallel lines',f(){const [mn,md]=lineBase(),b0=nz(-5,5),px=md*nz(-3,3),py=ri(-5,5),b=py-mn*px/md;if(b===b0)return this.f();
+  return mk(this.n,`Line L is ${lineS(mn,md,b0)}. Which line is parallel to L and passes through (${px}, ${py})?`,lineS(mn,md,b),[lineS(-md,mn,b),lineS(mn,md,b0),lineS(mn,md,-b||1),lineS(mn,md,py),lineS(-mn,md,b),lineS(md,mn,b)],`Parallel means the same slope: ${fr(mn,md)}.\nPlug in the point: ${py} = (${fr(mn,md)})(${px}) + b.\n${py} = ${mn*px/md} + b, so b = ${b}.`)}},
+{n:'Perpendicular lines',f(){const [mn,md]=lineBase(),b0=nz(-5,5),px=mn*nz(-2,2),py=ri(-5,5),b=py+md*px/mn;
+  return mk(this.n,`Line L is ${lineS(mn,md,b0)}. Which line is perpendicular to L and passes through (${px}, ${py})?`,lineS(-md,mn,b),[lineS(mn,md,py*md-mn*px,md),lineS(md,mn,b),lineS(-md,mn,b0),lineS(-mn,md,b),lineS(-md,mn,-b||2),lineS(md,mn,py-md*px/mn)],`Perpendicular means the negative reciprocal: ${fr(-md,mn)}.\nPlug in the point: ${py} = (${fr(-md,mn)})(${px}) + b.\n${py} = ${-md*px/mn} + b, so b = ${b}.`)}},
+{n:'Multi-step equations',f(){const E=eqBase();return mk(this.n,`Solve: ${E.q}`,'x = '+E.x0,['x = '+(-E.x0),'x = '+(E.x0+1),'x = '+(E.x0-2),'x = '+(E.x0*2||3),'x = '+(E.x0+3),'no solution'],E.why,{num:E.x0})}},
+{n:'Equations with fractions',f(){const P=propEqBase();return mk(this.n,`Solve: ${P.q}`,P.ans,['x = '+fr(-P.n,P.d),'x = '+fr(P.d,P.n||1),'x = '+fr(P.n+P.d,P.d),'x = '+fr(P.n,P.d+1||1),'x = '+fr(P.n-1,P.d),'x = '+fr(P.n*2,P.d)],P.why,{num:P.n/P.d})}},
+{n:'Evaluate with absolute value',f(){const E=evalBase();return mk(this.n,E.q,E.v,[E.k*E.ins-E.r*E.c,E.k*Math.abs(E.ins)+E.r*E.c,E.k*E.ins+E.r*E.c,E.v+E.k,E.v-E.r,-E.v,E.v+2],E.why,{num:E.v})}},
+{n:'Absolute value equations',f(){const a=ri(1,3),m=nz(-5,5),h=ri(1,6),lo=m-h,hi=m+h,q=`|${cx(a,'x')} ${sg(-a*m)}|`;
+  if(Math.random()<.12)return mk(this.n,`Solve: ${q} = ${-a*h}`,'no solution',[`x = ${lo} or x = ${hi}`,`x = ${hi}`,`x = ${-hi} or x = ${hi}`,`x = ${lo}`],`An absolute value can never equal a negative number.`);
+  return mk(this.n,`Solve: ${q} = ${a*h}`,`x = ${lo} or x = ${hi}`,[`x = ${hi}`,`x = ${-hi} or x = ${hi}`,`x = ${lo} or x = ${-lo}`,'no solution',`x = ${-lo} or x = ${-hi}`,`x = ${lo-1} or x = ${hi+1}`],`Two cases.\n${cx(a,'x')} ${sg(-a*m)} = ${a*h} gives x = ${hi}.\n${cx(a,'x')} ${sg(-a*m)} = ${-a*h} gives x = ${lo}.`)}},
+{n:'Inequalities',f(){const I=ineqBase(),t=I.t0;return mk(this.n,`Solve: ${I.q}`,`t ${I.sol} ${t}`,[`t ${I.op} ${t}`,`t ${I.sol} ${-t||1}`,`t ${I.op} ${-t||1}`,`t ${I.sol} ${t+I.a}`,`t ${I.op} ${t-1}`],I.why)}},
+{n:'Inequality graphs',f(){const I=ineqBase(),s=I.spec,o=nlOpts(s,[{...s,dir:s.dir==='R'?'L':'R'},{...s,ao:1-s.ao},{...s,dir:s.dir==='R'?'L':'R',ao:1-s.ao}]);
+  return {topic:this.n,q:`Which graph shows the solution of ${I.q} ?`,...o,why:I.why+`\n${nlText(s)}.`,label:`Graph: ${I.q}`,ans:`t ${I.sol} ${I.t0}. ${nlText(s)}.`}}},
+{n:'Compound inequalities',f(){const C=compBase(),s=C.spec;if(Math.random()<.5)return mk(this.n,`Solve: ${C.q}`,C.ans,[`${C.B} ${C.lo} t ${C.lo} ${C.A}`,`t ${C.op} ${C.B} or t ${C.lo} ${C.A}`,`t ${C.lo} ${-C.B} or t ${C.op} ${C.A}`,`t ${C.op} ${C.A}`,`t ${C.lo} ${C.B} or t ${C.op} ${-C.A}`],C.why);
+  const o=nlOpts(s,[{...s,type:'in'},{a:s.b,ao:s.bo,dir:'R'},{...s,ao:1-s.ao,bo:1-s.bo},{a:s.a,ao:s.ao,dir:'L'}]);
+  return {topic:this.n,q:`Which graph shows the solution of ${C.q} ?`,...o,why:C.why+`\n${nlText(s)}.`,label:`Graph: ${C.q}`,ans:C.ans+'. '+nlText(s)+'.'}}},
+{n:'Absolute value inequalities',f(){const A=absIneqBase(),s=A.spec;if(Math.random()<.5)return mk(this.n,`Solve: ${A.q}`,A.ans,A.wrong,A.why);
+  const o=nlOpts(s,[{...s,type:A.inn?'out':'in'},{...s,ao:1-s.ao,bo:1-s.bo},{a:s.b,ao:s.bo,dir:A.inn?'L':'R'},{...s,type:A.inn?'out':'in',ao:1-s.ao,bo:1-s.bo}]);
+  return {topic:this.n,q:`Which graph shows the solution of ${A.q} ?`,...o,why:A.why+`\n${nlText(s)}.`,label:`Graph: ${A.q}`,ans:A.ans+'. '+nlText(s)+'.'}}},
+{n:'Inverse functions',f(){const V=invBase();return mk(this.n,`Find the inverse of ${V.q}.`,'f\u207b\u00b9(x) = '+V.ans,V.wrong.map(w=>'f\u207b\u00b9(x) = '+w),V.why)}},
+{n:'Percent change',f(){let o,p,up,nw;do{o=pick([20,25,40,50,60,80,120,150,200,250]);p=pick([10,15,20,25,30,40,50,60,75]);up=Math.random()<.5;nw=o*(1+(up?p:-p)/100)}while(nw!==Math.round(nw));
+  const d=Math.abs(nw-o),alt=Math.round(d/nw*100);return mk(this.n,`A price goes from $${o} to $${nw}. What is the percent change?`,`${p}% ${up?'increase':'decrease'}`,[`${p}% ${up?'decrease':'increase'}`,`${alt===p?p+5:alt}% ${up?'increase':'decrease'}`,`${d}% ${up?'increase':'decrease'}`,`${p+10}% ${up?'increase':'decrease'}`,`${100-p}% ${up?'increase':'decrease'}`],`Change = ${nw} - ${o} = ${nw-o}.\nDivide by the ORIGINAL: ${d} / ${o} = ${(d/o).toFixed(2)}.\nThat is ${p}%, ${up?'an increase':'a decrease'}.`)}},
+{n:'Literal equations',f(){const L=pick([
+  ['A = lw for w','w = A/l',['w = Al','w = l/A','w = A - l'],'Divide both sides by l.'],
+  ['P = 2l + 2w for l','l = (P - 2w)/2',['l = P - 2w','l = (P + 2w)/2','l = P/2 - 2w'],'Subtract 2w, then divide by 2.'],
+  ['y = mx + b for x','x = (y - b)/m',['x = (y + b)/m','x = y/m - b','x = m(y - b)'],'Subtract b, then divide by m.'],
+  ['d = rt for t','t = d/r',['t = dr','t = r/d','t = d - r'],'Divide both sides by r.'],
+  ['A = (1/2)bh for h','h = 2A/b',['h = A/(2b)','h = 2Ab','h = (1/2)Ab'],'Multiply by 2, then divide by b.'],
+  ['ax + by = c for y','y = (c - ax)/b',['y = (c + ax)/b','y = c - ax','y = c/b - ax'],'Subtract ax, then divide by b.'],
+  ['I = prt for r','r = I/(pt)',['r = Ipt','r = I - pt','r = pt/I'],'Divide both sides by pt.'],
+  ['F = (9/5)C + 32 for C','C = (5/9)(F - 32)',['C = (9/5)(F - 32)','C = (5/9)F - 32','C = (5/9)(F + 32)'],'Subtract 32, then multiply by 5/9.'],
+  ['V = lwh for h','h = V/(lw)',['h = Vlw','h = V - lw','h = lw/V'],'Divide both sides by lw.'],
+  ['C = 2\u03c0r for r','r = C/(2\u03c0)',['r = 2\u03c0C','r = C - 2\u03c0','r = 2\u03c0/C'],'Divide both sides by 2\u03c0.']]);
+  return mk(this.n,`Solve ${L[0]}.`,L[1],L[2],L[3])}},
+{n:'Slope-intercept form',f(){let A,B;do{A=nz(-6,6);B=nz(-6,6)}while(Math.abs(B)===1);const C=B*nz(-5,5);
+  return mk(this.n,`Write ${cx(A,'x')} ${sg(B)}y = ${C} in slope-intercept form.`,lineS(-A,B,C,B),[lineS(A,B,C,B),lineS(-A,B,-C,B),lineS(-B,A,C,B),lineS(-A,1,C),lineS(A,B,-C,B),lineS(-A,B,C,1)],`Move the x term: ${B}y = ${cx(-A,'x')}${tl(C)}.\nDivide everything by ${B}: ${lineS(-A,B,C,B)}.`)}},
+{n:'Line from two points',f(){const m=nz(-4,4),b=nz(-6,6);let x1=nz(-4,4),x2;do{x2=nz(-4,4)}while(x2===x1);const y1=m*x1+b,y2=m*x2+b;
+  return mk(this.n,`A linear function passes through (${x1}, ${y1}) and (${x2}, ${y2}). What is its equation?`,lineS(m,1,b),[lineS(-m,1,b),lineS(m,1,-b),lineS(1,m,b),lineS(m,1,y1),lineS(b,1,m),lineS(m+1,1,b)],`Slope: (${y2} - ${y1<0?'('+y1+')':y1}) / (${x2} - ${x1<0?'('+x1+')':x1}) = ${y2-y1} / ${x2-x1} = ${m}.\nPlug in (${x1}, ${y1}): ${y1} = ${m}(${x1}) + b, so b = ${b}.`)}},
+{n:'Read the graph',f(){const [mn,md]=pick([[1,1],[2,1],[3,1],[-1,1],[-2,1],[-3,1],[1,2],[-1,2],[2,3],[-2,3],[3,2],[-3,2],[1,3],[-1,3]]),b=ri(-3,3),pic=graph([[mn,md,b,'',[[0,b],[md,b+mn]]]]);
+  if(Math.random()<.4)return mk(this.n,'What is the slope of this line?',fr(mn,md),[fr(-mn,md),fr(md,mn),fr(-md,mn),String(b||2),fr(mn+1,md),fr(mn,md+1)],`Start at (0, ${b}). To reach the next dot, go ${mn>0?'up':'down'} ${Math.abs(mn)} and right ${md}.\nRise over run = ${fr(mn,md)}.`,{pic,label:`Graph through (0, ${b}) and (${md}, ${b+mn}): slope?`,num:mn/md});
+  return mk(this.n,'What is the equation of this line?',lineS(mn,md,b),[lineS(-mn,md,b),lineS(md,mn,b),lineS(mn,md,-b||2),lineS(-md,mn,b),lineS(mn,md,b+2),lineS(-mn,md,-b||1)],`It crosses the y-axis at ${b}, so b = ${b}.\nFrom (0, ${b}) go ${mn>0?'up':'down'} ${Math.abs(mn)} and right ${md}: slope ${fr(mn,md)}.`,{pic,label:`Graph through (0, ${b}) and (${md}, ${b+mn}): equation?`})}},
+];
+function G(i){let q,t=0;do{q=GEN[i].f()}while(q.o.length<4&&q.o.length!==2&&++t<30);return q}
+const gi=n=>GEN.findIndex(g=>g.n===n);
+function conceptQ(){const r=Math.random();return r<.6?mcQ():tfQ()}
+function anyQ(){return Math.random()<.8?G(ri(0,GEN.length-1)):conceptQ()}
+function rec(Q,ok){if(!Q.topic)return;const s=S.sk[Q.topic]=S.sk[Q.topic]||[0,0];s[1]++;if(ok)s[0]++;save()}
+
+/* ---- ask override: pictures, picture options, worked steps ---- */
+function ask(Q,host,cb){
+  host.innerHTML=`<div class="q">${esc(Q.q)}</div>${Q.pic||''}<div class="opts">${Q.o.map((o,i)=>`<button data-i="${i}">${Q.oh?Q.oh[o]:esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  host.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const ok=Q.o[b.dataset.i]===Q.a;rec(Q,ok);
+    host.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(Q.o[x.dataset.i]===Q.a)x.classList.add('right')});
+    if(!ok){b.classList.add('wrong');miss(Q.label,Q.ans)}else unmiss(Q.label);
+    const fb=host.querySelector('#fb');fb.className='fb';fb.innerHTML=`<b style="color:var(--${ok?'ok':'bad'})">${ok?'Correct.':'Not quite.'}</b>${Q.why?`<div class="steps">${escn(Q.why)}</div>`:''}<button class="pri" id="nx" style="width:100%;margin-top:10px">Next</button>`;
+    host.querySelector('#nx').onclick=()=>cb(ok);host.querySelector('#nx').scrollIntoView({block:'nearest'});
+  });
+}
+function parseNum(v){v=v.toLowerCase().replace(/^\s*[a-z]\s*=/,'').replace(/[^0-9.\/\-]/g,'');if(!v)return NaN;if(v.includes('/')){const p=v.split('/');return parseFloat(p[0])/parseFloat(p[1])}return parseFloat(v)}
+function askNum(Q,host,cb){
+  host.innerHTML=`<div class="q">${esc(Q.q)}</div>${Q.pic||''}<input type="text" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the number. Fractions like 3/2 are fine.">
+  <button class="pri" id="go" style="width:100%;margin-top:10px">Check</button><div class="fb" id="fb"></div>`;
+  const inp=host.querySelector('#in');inp.focus();
+  const check=()=>{if(!inp.value.trim())return;const v=parseNum(inp.value),ok=Math.abs(v-Q.num)<0.006;rec(Q,ok);inp.disabled=true;
+    if(ok)unmiss(Q.label);else miss(Q.label,Q.ans);
+    const fb=host.querySelector('#fb');fb.className='fb';fb.innerHTML=`<b style="color:var(--${ok?'ok':'bad'})">${ok?'Correct.':'Not quite. Answer: '+esc(Q.a)}</b><div class="steps">${escn(Q.why||'')}</div>`;
+    const go=host.querySelector('#go');go.textContent='Next';go.onclick=()=>cb(ok);go.focus()};
+  host.querySelector('#go').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+}
+
+/* ---- menu ---- */
+function home(){
+  const m=mastered(),n=cards.length,nm=Object.keys(S.miss).length;
+  const tot=Object.values(S.sk).reduce((a,s)=>[a[0]+s[0],a[1]+s[1]],[0,0]);
+  app.innerHTML=`<div class="card"><b>Problems solved: ${tot[0]} right out of ${tot[1]}</b><div class="bar"><i style="width:${tot[1]?Math.round(100*tot[0]/tot[1]):0}%"></i></div>
+  <div class="score"><span>Best drive: ${S.best.td||0} TD</span><span>Best mock final: ${S.best.final!=null?S.best.final+' / 100':'none yet'}</span></div></div>
+  <div class="card"><b>What the final looks like</b><ul><li>100 points. 20 multiple choice (2 points each) and 3 free response (20 points each).</li><li>Free response: show your work and box each answer. Partial credit counts.</li><li>Ms. Zhang says her practice final covers about 70% of it. The rest comes from old quizzes and tests.</li></ul>
+  <b>Game plan</b><ul><li>Start with Ms. Zhang's Practice Final below. Paper and pencil out.</li><li>Blitz Drive until you score 3 touchdowns.</li><li>Skill Drills on your two weakest skills.</li><li>Mock Final. Fresh numbers every time. Aim for 85 or better.</li></ul></div>
+  <div class="tiles">
+  <button class="tile wide" onclick="zhang()" style="border-color:var(--accent2)"><b>Ms. Zhang's Practice Final</b><span>Her 12 real practice questions, with her steps.</span></button>
+  <button class="tile" onclick="drive()"><b>Blitz Drive</b><span>Right answer = 10 yards. Three misses and you punt.</span></button>
+  <button class="tile" onclick="skills()"><b>Skill Drills</b><span>Pick one skill. New numbers every time.</span></button>
+  <button class="tile" onclick="typeIt()"><b>No Choices</b><span>Type the answer. No multiple choice to lean on.</span></button>
+  <button class="tile" onclick="drill([gi('Inequality graphs'),gi('Compound inequalities'),gi('Absolute value inequalities')],'Number Line Challenge')"><b>Number Line Challenge</b><span>Open or closed? Left or right? Pick the graph.</span></button>
+  <button class="tile" onclick="drill([gi('Read the graph')],'Read the Graph')"><b>Read the Graph</b><span>Find the slope and the equation from a picture.</span></button>
+  <button class="tile" onclick="flashPick()"><b>Rule Cards</b><span>The formulas and rules. ${m} of ${n} mastered.</span></button>
+  <button class="tile" onclick="match()"><b>Match Up</b><span>Pair each rule fast. Beat your time.</span></button>
+  <button class="tile" onclick="tfGame()"><b>True or False</b><span>Quick calls on the rules.</span></button>
+  <button class="tile" onclick="orderGame()"><b>Put It In Order</b><span>Put the solving steps in order.</span></button>
+  <button class="tile" onclick="explainGame()"><b>Explain It</b><span>Say how to do it out loud, then check.</span></button>
+  <button class="tile" onclick="trouble()"><b>Trouble List (${nm})</b><span>Everything you have missed.</span></button>
+  <button class="tile wide pri" onclick="mockFinal()"><b>Mock Final</b><span style="color:#fff">20 multiple choice + 3 free response, scored out of 100.</span></button>
+  </div>
+  <div class="card"><b>From Ms. Zhang</b><ul><li><a href="https://youtu.be/O07hQOPAx3U" target="_blank" rel="noopener">Her final exam review video (41 min)</a></li><li><a href="https://youtu.be/f7NygPLBqKM" target="_blank" rel="noopener">Her Test #4 review video (27 min)</a>: slope, parallel and perpendicular lines, inverses, inequalities</li><li><a href="https://sites.google.com/view/kaciezhangmath" target="_blank" rel="noopener">Her class website</a> (Test Review Center)</li><li>Her advice: redo the questions you missed on old tests and quizzes on a blank sheet of paper.</li></ul></div>
+  <p class="sub" style="margin-top:16px">Progress saves on this phone or computer. <a href="#" onclick="if(confirm('Erase all progress for this class?')){localStorage.removeItem(KEY);location.reload()}return false">Reset</a></p>`;
+  scrollTo(0,0);
+}
+
+/* ---- skill drills ---- */
+function skills(){
+  const rows=GEN.map((g,i)=>{const s=S.sk[g.n]||[0,0],p=s[1]?Math.round(100*s[0]/s[1]):-1;return {i,n:g.n,s,p}}).sort((a,b)=>a.p-b.p);
+  app.innerHTML=head('Skill Drills')+`<p class="sub">Weakest first. Skills you have not tried are at the top.</p>`+rows.map(r=>`<button style="width:100%;margin:5px 0;text-align:left" onclick="drill([${r.i}],'${r.n}')"><b>${r.n}</b><br><span class="pill">${r.s[1]?r.s[0]+' of '+r.s[1]+' right ('+r.p+'%)':'Not tried yet'}</span></button>`).join('');scrollTo(0,0);
+}
+function drill(ids,title,typedMode){
+  let n=0,sc=0,streak=0;const N=10;
+  app.innerHTML=head(title)+`<div class="score"><span id="s1"></span><span id="s2"></span></div><div class="card" id="qh"></div>`;
+  (function next(){
+    if(n>=N){$('#s1').textContent='';$('#s2').textContent='';$('#qh').innerHTML=`<div class="big">${sc} / ${N}</div><p style="text-align:center">${sc>=9?'Locked in. Pick another skill.':sc>=7?'Close. One more round to lock it in.':'Read the steps on each miss, then run it again.'}</p><div class="row"><button class="pri" id="ag">Again</button><button onclick="${typedMode?'home()':'skills()'}">${typedMode?'Menu':'All skills'}</button></div>`;
+      $('#ag').onclick=()=>drill(ids,title,typedMode);return}
+    $('#s1').textContent='Question '+(n+1)+' of '+N+'   Score: '+sc;$('#s2').textContent='Streak: '+streak;
+    let Q;if(typedMode){do{Q=G(pick(ids))}while(Q.num==null||!isFinite(Q.num))}else Q=G(pick(ids));
+    (typedMode?askNum:ask)(Q,$('#qh'),ok=>{n++;sc+=ok;streak=ok?streak+1:0;next()})})();
+}
+function typeIt(){drill(['Proportions','Sales tax','Direct variation','Unit conversion','Order of operations','Slope from two points','Slope from standard form','Multi-step equations','Equations with fractions','Evaluate with absolute value'].map(gi),'No Choices',true)}
+
+/* ---- free response ---- */
+function frScreen(F,host,cb){
+  host.innerHTML=`<h2 style="font-size:18px">${esc(F.title)}</h2><p><b>${esc(F.intro)}</b></p>${F.parts.map(p=>`<p>${esc(p[0])}</p>`).join('')}
+  <p class="sub">20 points. Work it on paper. Show your work and box each answer, the way the real one is graded.</p><button class="pri" id="sh" style="width:100%">I am done. Show the solutions.</button>`;
+  host.querySelector('#sh').onclick=()=>{
+    const got=F.parts.map(()=>null);
+    host.innerHTML=`<h2 style="font-size:18px">${esc(F.title)}</h2><p><b>${esc(F.intro)}</b></p>`+F.parts.map((p,i)=>`<div class="miss"><p><b>${esc(p[0])}</b> <span class="pill">(${p[3]} pts)</span></p><div class="card" style="background:var(--soft);margin:6px 0"><b>${esc(p[1])}</b>${p[4]?nl(p[4]):''}<div class="steps">${escn(p[2])}</div></div><div class="row" data-p="${i}"><button data-v="0">Missed it</button><button data-v=".5">Partly</button><button data-v="1">Got it</button></div></div>`).join('')+(F.graph?`<div class="card"><b>The graph</b>${graph(F.graph)}</div>`:'')+`<button class="pri" id="nx" style="width:100%;margin-top:10px" disabled>Grade every part to continue</button>`;
+    host.querySelectorAll('.row[data-p] button').forEach(b=>b.onclick=()=>{const r=b.parentNode,i=+r.dataset.p;got[i]=+b.dataset.v;r.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong','sel'));b.classList.add(got[i]===1?'right':got[i]===0?'wrong':'pick');
+      const p=F.parts[i];if(got[i]===1)unmiss(p[0]);else miss((F.intro.length<60?F.intro+' ':'')+p[0],p[1]+'\n'+p[2]);
+      if(got.every(g=>g!=null)){const nx=host.querySelector('#nx');nx.disabled=false;nx.textContent='Next'}});
+    host.querySelector('#nx').onclick=()=>cb(Math.round(got.reduce((a,g,i)=>a+g*F.parts[i][3],0)));
+    scrollTo(0,0)};
+}
+function genFR(){
+  let mn,md;do{[mn,md]=lineBase()}while(md===1);const k=nz(-3,3),C=md*k,bL=-k;
+  const px=md*nz(-2,2),py=ri(-4,4),bP=py-mn*px/md,qx=mn*pick([-1,1]),qy=ri(-4,4),bQ=qy+md*qx/mn;
+  const f1={title:'Free Response 1: Lines',intro:`Line L has the equation ${cx(mn,'x')} - ${md}y = ${C}.`,parts:[
+    ['(a) Find the slope of line L.','Slope = '+fr(mn,md),`Solve for y: ${-md}y = ${cx(-mn,'x')} ${sg(C)}.\nDivide by ${-md}: ${lineS(mn,md,bL)}.`,6],
+    [`(b) Write the equation of line P, parallel to L, through (${px}, ${py}).`,lineS(mn,md,bP),`Parallel means the same slope, ${fr(mn,md)}.\n${py} = (${fr(mn,md)})(${px}) + b, so b = ${bP}.`,6],
+    [`(c) Write the equation of line Q, perpendicular to L, through (${qx}, ${qy}).`,lineS(-md,mn,bQ),`Negative reciprocal of ${fr(mn,md)} is ${fr(-md,mn)}.\n${qy} = (${fr(-md,mn)})(${qx}) + b, so b = ${bQ}.`,6],
+    ['(d) Graph all three lines.','Compare your graph with the one below.','Two points per line. Start at the y-intercept, then use the slope to step to a second point.',2]],
+    graph:[[mn,md,bL,'L'],[mn,md,bP,'P'],[-md,mn,bQ,'Q']]};
+  const E=eqBase(),P=propEqBase(),V=evalBase();
+  const f2={title:'Free Response 2: Equations and absolute value',intro:'Show your work and box each answer.',parts:[
+    [`(a) Solve: ${E.q}`,'x = '+E.x0,E.why,7],[`(b) Solve: ${P.q}`,P.ans,P.why,7],['(c) '+V.q,String(V.v),V.why,6]]};
+  const I=ineqBase(),K=compBase(),N=invBase();
+  const f3={title:'Free Response 3: Inequalities and inverses',intro:'Solve, and graph each inequality on a number line.',parts:[
+    [`(a) Solve and graph: ${I.q}`,`t ${I.sol} ${I.t0}. ${nlText(I.spec)}.`,I.why,7,I.spec],
+    [`(b) Solve and graph: ${K.q}`,K.ans+'. '+nlText(K.spec)+'.',K.why,7,K.spec],
+    [`(c) Find the inverse of ${N.q}.`,'f\u207b\u00b9(x) = '+N.ans,N.why,6]]};
+  return [f1,f2,f3];
+}
+function runFinal(title,mcs,frs,isMock){
+  let i=0,right=0,frPts=0;const missed=[],nM=mcs.length;
+  app.innerHTML=head(title)+`<div class="score"><span id="s1"></span></div><div class="bar"><i id="pb" style="background:var(--accent2)"></i></div><div class="card" id="qh"></div>`;
+  (function next(){
+    $('#pb').style.width=Math.round(100*i/(nM+frs.length))+'%';
+    if(i>=nM+frs.length){const mcPts=Math.round(40*right/nM),tot=mcPts+frPts;if(isMock&&(S.best.final==null||tot>S.best.final)){S.best.final=tot;save()}
+      const g=tot>=90?'A':tot>=80?'B':tot>=70?'C':tot>=60?'D':'F';
+      $('#s1').textContent='';$('#qh').innerHTML=`<div class="big">${tot} / 100</div><p style="text-align:center">That is ${g==='A'||g==='F'?'an':'a'} ${g}. Multiple choice: ${right} of ${nM} right (${mcPts} of 40 points). Free response: ${frPts} of 60 points.</p><p style="text-align:center">${tot>=85?'That is the level you want on Monday. Run a fresh one to prove it was not luck.':'Hit Skill Drills on the ones below, then take a fresh one.'}</p>
+      ${missed.map(m=>`<div class="miss"><b>${esc(m[0])}</b><br>${escn(m[1])}</div>`).join('')}<div class="row" style="margin-top:12px"><button class="pri" id="ag">${isMock?'New mock final':'Take it again'}</button><button onclick="home()">Menu</button></div>`;
+      $('#ag').onclick=isMock?mockFinal:zhang;scrollTo(0,0);return}
+    if(i<nM){$('#s1').textContent=`Multiple choice ${i+1} of ${nM} (2 points each)`;const Q=mcs[i];ask(Q,$('#qh'),ok=>{right+=ok;if(!ok)missed.push([Q.label,Q.ans]);i++;next()})}
+    else{$('#s1').textContent=`Free response ${i-nM+1} of ${frs.length} (20 points each)`;frScreen(frs[i-nM],$('#qh'),p=>{frPts+=p;i++;next();scrollTo(0,0)})}
+  })();
+}
+function mockFinal(){
+  const plan=['Proportions','Sales tax','Intercepts','Direct variation','Unit conversion','Order of operations','Number of solutions','Slope from two points','Point-slope form','Slope from standard form','Parallel lines','Perpendicular lines','Multi-step equations','Absolute value equations','Inequality graphs','Absolute value inequalities','Inverse functions','Percent change','Literal equations','Read the graph'];
+  runFinal('Mock Final',plan.map(n=>G(gi(n))),genFR(),true);
+}
+function zhang(){
+  const mcs=D.zmc.map(m=>({q:m[0],a:m[1],o:shuf([m[1],...m[2]]),why:m[3],label:m[0],ans:m[1]+'\n'+m[3]}));
+  runFinal("Ms. Zhang's Practice Final",mcs,D.zfr,false);
+}
+
+home();
+</script></body></html>
